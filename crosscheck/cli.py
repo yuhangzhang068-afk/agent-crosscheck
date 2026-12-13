@@ -1,7 +1,8 @@
-"""Command-line interface: ``verify``, ``heuristic-baseline`` and ``bench``.
+"""Command-line interface: ``verify``, ``heuristic-baseline``, ``bench`` and ``ledger``.
 
 Each sub-command is a thin argument parser; the work lives in the module that
-the handler imports (``verify.py``, ``heuristic.py``, ``bench.py``).
+the handler imports (``verify.py``, ``heuristic.py``, ``bench.py``,
+``ledger.py``).
 """
 
 import argparse
@@ -10,7 +11,7 @@ import sys
 
 from . import __version__
 
-COMMANDS = ("verify", "heuristic-baseline", "bench")
+COMMANDS = ("verify", "heuristic-baseline", "bench", "ledger")
 
 
 def build_parser():
@@ -43,6 +44,18 @@ def build_parser():
     bench.add_argument("--seed", type=int, default=7, help="first RNG seed (default 7)")
     bench.add_argument("--n", type=int, default=20, help="clean packs per run (default 20)")
     bench.add_argument("--out", default="bench_out", help="output directory")
+
+    ledger = sub.add_parser("ledger", help="append-only ledger of review reports")
+    ledger_sub = ledger.add_subparsers(dest="ledger_command", required=True, metavar="ACTION")
+    ledger_append = ledger_sub.add_parser(
+        "append",
+        help="validate a review report and append one line; nothing is written when it is invalid",
+    )
+    ledger_append.add_argument("report", help="review report JSON (schemas/review_report.schema.json)")
+    ledger_append.add_argument("--pack", required=True, help="pack directory the report is about")
+    ledger_append.add_argument("--ledger", required=True, help="ledger file (JSONL, appended)")
+    ledger_verify = ledger_sub.add_parser("verify", help="check every line of a ledger file")
+    ledger_verify.add_argument("ledger", help="ledger file (JSONL)")
 
     return parser
 
@@ -107,8 +120,35 @@ def run_bench(args):
     return 0
 
 
+def run_ledger(args):
+    """``crosscheck ledger append`` and ``crosscheck ledger verify``."""
+    from .ledger import LedgerError, append, verify_ledger
+
+    try:
+        if args.ledger_command == "append":
+            entry, errors = append(args.report, args.pack, args.ledger)
+            if errors:
+                for error in errors:
+                    print(f"invalid: {error}", file=sys.stderr)
+                print("invalid: nothing was written", file=sys.stderr)
+                return 1
+            print(json.dumps(entry, ensure_ascii=False))
+            return 0
+        lines, problems = verify_ledger(args.ledger)
+    except LedgerError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
+    for problem in problems:
+        print(f"problem: {problem}", file=sys.stderr)
+    if problems:
+        print(f"FAIL: {len(problems)} problem(s) in {lines} line(s)")
+        return 1
+    print(f"OK: {lines} line(s), no problems")
+    return 0
+
+
 HANDLERS = {"verify": run_verify, "heuristic-baseline": run_heuristic_baseline,
-            "bench": run_bench}
+            "bench": run_bench, "ledger": run_ledger}
 
 
 def main(argv=None):

@@ -21,7 +21,7 @@ class TestCliHelp(unittest.TestCase):
 
     def test_help_lists_three_subcommands(self):
         out = self.run_help()
-        for command in ("verify", "heuristic-baseline", "bench"):
+        for command in ("verify", "heuristic-baseline", "bench", "ledger"):
             self.assertIn(command, out)
 
     def test_unknown_command_is_rejected(self):

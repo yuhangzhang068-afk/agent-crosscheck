@@ -71,11 +71,22 @@ source documents, not as a tested guarantee.
 ### Check the answer
 
 ```bash
-python3 -c "import json,sys; sys.path.insert(0,'tests'); from minischema import validate; e=validate(json.load(open('review_report.json')), json.load(open('schemas/review_report.schema.json'))); print(e or 'valid')"
+python3 -c "import json; from crosscheck.minischema import validate; e=validate(json.load(open('review_report.json')), json.load(open('schemas/review_report.schema.json'))); print(e or 'valid')"
 ```
 
-An invalid report is not a review. Ask again once; if it is still invalid, say so and
-stop — do not repair the model's answer by hand and present it as its finding.
+Run it from the repository root (or from an installed `crosscheck`). An invalid report is
+not a review. Ask again once; if it is still invalid, say so and stop — do not repair the
+model's answer by hand and present it as its finding.
+
+### Record it
+
+Once the report is valid, append it to the ledger (the command refuses to write anything
+when the report does not conform):
+
+```bash
+python3 -m crosscheck ledger append review_report.json --pack <pack_dir> --ledger ledger.jsonl
+python3 -m crosscheck ledger verify ledger.jsonl
+```
 
 ### Audit before you act
 

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from minischema import validate
+from crosscheck.minischema import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 

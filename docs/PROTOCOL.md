@@ -104,6 +104,8 @@ attest uses `unsupported` where crosscheck uses `refuted`; the meaning is the sa
 | `verify` | all `VERIFIED` | any `REFUTED` or `INVALID` | only `UNVERIFIABLE` | pack-level error (missing `claims.json`, unreadable file) |
 | `heuristic-baseline` | no findings | any `error` | only `warn` | — |
 | `bench` | finished | — | — | — |
+| `ledger append` | line written | report invalid, nothing written | — | unreadable report, pack or manifest |
+| `ledger verify` | every line sound | at least one problem | — | unreadable ledger |
 
 ## 8. Receipt and replay
 
@@ -112,15 +114,38 @@ platform, generation time and the exact command to replay the run. The fields ar
 filled from a real run. If a field is not known, the receipt says so instead of guessing;
 a report without a complete receipt is not a gate credential.
 
-## 9. Ledger format (specification only, implemented in v0.2)
+## 9. Ledger
 
 An append-only JSONL file, one line per review:
 
 ```json
-{"ts":"2026-12-13T08:00:00Z","reviewer_id":"codex","pack_sha256":"<64 hex>","report_sha256":"<64 hex>","summary":"1 refuted, 1 unverifiable"}
+{"ts":"2026-12-13T08:00:00.000000Z","reviewer_id":"codex","pack_sha256":"<64 hex>","report_sha256":"<64 hex>","summary":"findings=1 refuted=1 unverifiable=0 supported=0"}
 ```
 
-`schemas/review_report.schema.json` declares this shape under `$defs/ledger_entry`.
+`schemas/review_report.schema.json` declares this shape under `$defs.ledger_entry`.
+
+```bash
+python3 -m crosscheck ledger append review_report.json --pack <pack_dir> --ledger ledger.jsonl
+python3 -m crosscheck ledger verify ledger.jsonl
+```
+
+`append` validates the report against the review-report schema first. A report that does
+not conform is reported as invalid, **nothing is written**, and the exit code is 1. A
+conforming report becomes one line with all five fields; the line never contains a path
+of the local machine. `ts` is UTC ISO-8601 with microseconds, and a second append of the
+same report is allowed but never repeats the previous timestamp. Exit codes: `0` written
+or sound, `1` invalid report / ledger with problems, `3` unreadable input.
+
+Two limits, so nobody reads more into a ledger than it can carry:
+
+- `pack_sha256` in a ledger line is the sha256 of the sorted `"<relpath> <sha256>"` listing
+  of the files `manifest.json` declares, so it identifies the pack as the producer
+  described it. It is a different value from the `pack_sha256` in a verify report, which
+  covers every file in the directory.
+- The line format has no integrity chain. `ledger verify` checks that every line is valid
+  JSON, carries all five fields, has sha256-shaped hashes and a UTC ISO-8601 timestamp; an
+  edit that keeps the format is not detectable from the ledger alone. To check one line,
+  compare its `report_sha256` with the sha256 of the report file.
 
 ## 10. Field mapping and acknowledgements
 

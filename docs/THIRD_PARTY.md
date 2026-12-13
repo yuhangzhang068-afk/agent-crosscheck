@@ -24,7 +24,7 @@ executed or vendored.
 | Project | License | Why it was not used |
 |---|---|---|
 | [frictionless-py](https://github.com/frictionlessdata/frictionless-py) | MIT | 21 runtime dependencies; only `pyproject.toml` was read (the archive download timed out) |
-| [jsonschema](https://github.com/python-jsonschema/jsonschema) | MIT | 4.27.0; not added as a dependency, and not available on the machine used, so schema checks use the small validator in `tests/minischema.py` |
+| [jsonschema](https://github.com/python-jsonschema/jsonschema) | MIT | 4.27.0; not added as a dependency, and not available on the machine used, so schema checks use the small validator in `crosscheck/minischema.py` |
 | [Callimachus](https://github.com/SNatangelo/Callimachus) | AGPL-3.0 | recorded only; not downloaded, not read, not merged |
 | GitHub search candidates (`deepseek-harness-pr-review`, `verdict-mcp`, `qwed-verification`, `ClaimeAI`, `bmlibrarian_lite`) | mixed | dependency manifests read only; each carries an SDK, a framework or a non-Python runtime |
 
