@@ -89,8 +89,11 @@ warning that is not an error.
   is a check that the rules do what they were written to do, not a measurement of how
   often those errors occur or how well a general rule would find them.
 - The AI reviewer row is empty. Nothing in this repository calls a model, and the row
-  will be filled in by whoever runs a second model against these packs; until then the
-  comparison between tools and an AI reviewer is unmeasured.
+  will be filled in by whoever runs a second model against these packs and scores its
+  reports with `python3 -m crosscheck score-review <reports.json> --truth .cache/bench_out/truth.json`;
+  until then the comparison between tools and an AI reviewer is unmeasured. The fake
+  reviewer report in `tests/fixtures/` exists only to test that scoring and is not an AI
+  result.
 - The scoring counts a pack as detected only when the tool flags the altered claim or
   line. A tool that flags something else in the same pack is not credited.
 

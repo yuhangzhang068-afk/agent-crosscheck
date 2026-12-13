@@ -1,11 +1,11 @@
 # crosscheck
 
 **crosscheck cross-checks an AI-written data analysis.** It recomputes every number the
-report states from the data files, flags causal wording and direction errors with two
-plain rules, and measures both with an implanted-error benchmark — all in the Python
-standard library, with no model call and no dependency.
+report states from the data files, flags causal wording, direction, group-name and unit
+errors with four plain rules, and measures both with an implanted-error benchmark — all in
+the Python standard library, with no model call and no dependency.
 
-中文摘要：crosscheck 是一个纯标准库的"AI 产出交叉审核"工具包。它把报告里每句带数字的结论写成可核对的主张（`claims.json`），用六个固定原语从数据文件重算并给出四档判定；用四条规则（非 AI）抓因果措辞、方向写反、组名不一致与单位不一致；再用一个植入 7 类错误、共 140 个包的基准，实测每个工具能抓到什么、抓不到什么。本仓库不调用任何模型，AI 审查者那一栏留空待回填。
+中文摘要：crosscheck 是一个纯标准库的"AI 产出交叉审核"工具包。它把报告里每句带数字的结论写成可核对的主张（`claims.json`），用六个固定原语从数据文件重算并给出六档判定；用四条规则（非 AI）抓因果措辞、方向写反、组名不一致与单位不一致；再用一个植入 7 类错误、共 140 个包的基准，实测每个工具能抓到什么、抓不到什么。v0.2 另加：审查报告台账、主张之间的依赖与失效、只报实际值的观察主张、给外部审查报告打分的 `score-review`、`AGENTS.md` 与 CI。本仓库不调用任何模型，AI 审查者那一栏留空待回填。
 
 ## Benchmark (real run, `seed=7`, `n=20`, 7 error types)
 
@@ -126,7 +126,11 @@ supposed to have.
 | `sample_n` | the number of rows matching a filter |
 | `text_number` | that a quoted sentence in a text file contains the stated number |
 
-Verdicts: `VERIFIED`, `REFUTED`, `UNVERIFIABLE`, `INVALID`. The rule that matters is the
+Verdicts: `VERIFIED`, `REFUTED`, `UNVERIFIABLE`, `INVALID`, plus two from v0.2 —
+`INVALIDATED` (a claim that rests on a refuted or invalid claim; `verdict_before_invalidation`
+keeps what its own check said) and `OBSERVED` (a claim with `observe: true`, which states no
+expected value and only reports the actual one). A claim may name the claims it rests on with
+`depends_on: ["C001"]`; a circular chain is `INVALID`. The rule that matters is the
 constructive one: **a checker that cannot tell writes `UNVERIFIABLE`; it never guesses, and
 a claim that was never checked does not count as verified.**
 
@@ -168,6 +172,13 @@ dependencies. See [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md) and
 - Two JSON Schemas (`claims`, `review_report`) and a standard-library subset validator
   that checks the generated packs against them.
 - An append-only ledger of review reports (`crosscheck ledger append` / `verify`).
+- `crosscheck score-review`: scores review reports that already exist against the benchmark
+  truth — per-type recall, false accepts with a 95% Wilson upper bound, false positives on
+  clean packs — without calling a model.
+- `depends_on` with transitive invalidation, and `observe` claims that report a value instead
+  of asserting one.
+- `AGENTS.md` for coding agents (how to be the reviewer, what never to touch) and a CI
+  workflow that runs the secret scan and the tests on Python 3.12 and 3.13.
 - A protocol document, a producer prompt, a reviewer prompt and a skill for driving a
   second model.
 
@@ -188,9 +199,12 @@ dependencies. See [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md) and
   after the manifest was written is caught only if a claim covers the file.
 - **The benchmark is small and synthetic**: one pack shape, 20 injections per type, one
   seed, and no real analysis.
-- **Still not implemented**: claim dependencies and invalidation, an interface for
-  importing an external review, CI. The ledger command and the two extra error types
-  arrived in v0.2.
+- **Still not implemented**: a real AI reviewer run against these packs, and a published
+  package. Everything on the v0.2 list is in: the ledger, the two extra error types,
+  `depends_on` / `observe`, `score-review`, `AGENTS.md` and CI.
+- **`score-review` matches reports to cases by `pack_sha256`.** A report that carries a
+  different hash convention lands in "unmatched" instead of being scored, and a finding
+  with neither a claim id nor a line is never credited.
 - **Schema validation** uses a small standard-library subset validator, not a full JSON
   Schema implementation; it covers the keywords these two schemas use.
 
@@ -219,12 +233,15 @@ only). The search notes are in `docs/research/BORROW_CHECK_V01.md`.
 
 ```
 crosscheck/        pack.py verify.py heuristic.py bench.py stats.py cli.py
+                   ledger.py score_review.py minischema.py
 schemas/           claims.schema.json review_report.schema.json
 examples/synth_omics/make_pack.py     synthetic pack generator (fixed seed)
 prompts/           producer.md reviewer.md
 skills/crosscheck/SKILL.md
+AGENTS.md          instructions for coding agents (reviewer role, commit gate)
+.github/workflows/ci.yml              secret scan + tests on Python 3.12 / 3.13
 docs/              PROTOCOL.md DATA.md BENCHMARK.md THIRD_PARTY.md research/
-tests/             unittest, standard library only
+tests/             unittest, standard library only; fixtures/ holds the fake reviewer report
 tools/             scan_secrets.py (pre-commit scan)
 ```
 

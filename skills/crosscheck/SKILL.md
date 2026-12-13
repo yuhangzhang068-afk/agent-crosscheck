@@ -11,6 +11,7 @@ that pack**. Everything in this skill is usage instructions; v0.1 of this reposi
 no model and stores no key.
 
 Read first: `docs/PROTOCOL.md` (roles, verdicts, the six primitives).
+Coding agents working inside this repository should also read `AGENTS.md`.
 Read when acting as producer: `prompts/producer.md`.
 Read when acting as reviewer: `prompts/reviewer.md`.
 
@@ -87,6 +88,19 @@ when the report does not conform):
 python3 -m crosscheck ledger append review_report.json --pack <pack_dir> --ledger ledger.jsonl
 python3 -m crosscheck ledger verify ledger.jsonl
 ```
+
+### Score it against the benchmark
+
+When the pack is one of the benchmark's implanted packs, score the reviewer's reports with
+the truth file of that run (no model is called; the reports must already exist):
+
+```bash
+python3 -m crosscheck score-review review_reports.json --truth .cache/bench_out/truth.json
+```
+
+A report is matched to its case by `pack_sha256`, and a catch is credited only when a
+`refuted` or `unverifiable` finding names the implanted `claim_id` or report `line`. A
+finding with neither is never credited, so give every finding a claim id or a `line`.
 
 ### Audit before you act
 
