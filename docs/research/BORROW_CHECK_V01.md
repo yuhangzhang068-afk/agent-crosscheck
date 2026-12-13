@@ -6,14 +6,17 @@
 
 ## 0. 结论先行
 
-**没有任何一个工具满足并入条件。** 四个点名工具里：reverify 与 codex-plugin-cc 借格式与用法（不复制代码）；frictionless-py 因 21 个运行时依赖被排除；jsonschema 只作开发期可选的交叉校验，不进项目依赖。自搜的 30 个仓库里，离"主张-证据-verdict"最近的四个人选全部带运行时依赖（LLM SDK / pydantic / fastapi）或不是 Python 标准库，均不并入。
+**没有任何一个工具满足并入条件。** 四个点名工具里：reverify 与 codex-plugin-cc 借格式与用法（不复制代码）；frictionless-py 因 21 个运行时依赖被排除；jsonschema 只作开发期可选的交叉校验，不进项目依赖。自搜的 30 个仓库里，离"主张-证据-verdict"最近的四个人选全部带运行时依赖（LLM SDK / pydantic / fastapi）或不是 Python 标准库，均不并入。补充核实的 attest / flow-next / skill-codex（见 §9）同样不并入，只借设计与写法。
 
 | 工具 | 许可证 | 版本 / 提交 | 运行时依赖 | 裁定 |
 |---|---|---|---|---|
 | `2akouwu/reverify` | MIT | 0.11.0 / `f32ea84`（2026-09-07） | 无（`dependencies = []`） | **借格式**：结果记录、verdict 常量、`receipt()` 字段、基准口径。不复制代码 |
 | `frictionlessdata/frictionless-py` | MIT | `a89290d`（HEAD，2026-12-13 取） | 21 个（petl / attrs / pydantic / typer / jsonschema / requests …） | **不并入**：违反"运行时零依赖" |
-| `python-jsonschema/jsonschema` | MIT | 4.27.0 / `c17aa66` | attrs、jsonschema-specifications、referencing、rpds-py；`requires-python >= 3.12` | **仅开发期可选**：C6 用标准库最小校验器；本机解释器已带 jsonschema，可做一次性交叉校验，不写入项目依赖 |
+| `python-jsonschema/jsonschema` | MIT | 4.27.0 / `c17aa66` | attrs、jsonschema-specifications、referencing、rpds-py；`requires-python >= 3.12` | **仅开发期可选**：C6 用标准库最小校验器；本机**没有**可用的 jsonschema（见 §3），不写入项目依赖 |
 | `openai/codex-plugin-cc` | Apache-2.0 | 1.0.6 / `db52e28` | Node.js ≥ 18.18；需 ChatGPT 订阅或 OpenAI API Key | **借用法**：命令参数与输出格式写进 `skills/crosscheck/SKILL.md`，不 vendor、不实现调用层 |
+| `peace-orefejo/attest` | Apache-2.0 | `9a4cc11`（PyPI `agent-attest`） | anthropic、pydantic、typer、instructor 等 7 个 | **不并入**（必须调模型）；**借设计**：verdict / disposition 命名与"缺 verdict 不得算通过"的规则，见 §9 |
+| `gmickel/flow-next` | MIT | `9316425` | 插件形态（Claude Code / Codex / Cursor） | **不并入**；作为 README 相关工作，并借"门禁凭据（fail closed）"的思路，见 §9 |
+| `Arystos/skill-codex` | MIT | 0.10.0 / `91b25a6` | Node；经 MCP 调 Codex CLI | **不并入**；借它 SKILL.md 里调用与审计第二方意见的写法，见 §9 |
 
 ## 1. reverify（MIT，2akouwu/reverify）
 
@@ -47,8 +50,8 @@
 
 ## 3. jsonschema（MIT）
 
-- 版本 4.27.0（`CHANGELOG.rst` 首条），提交 `c17aa66`，`requires-python >= 3.12`，依赖 `attrs`、`jsonschema-specifications`、`referencing`、`rpds-py`。
-- 裁定：**不进项目依赖**。C6 按 SPEC 用 `tests/` 里一个只用标准库的最小校验函数（必填字段 + `additionalProperties`）。本机解释器恰好已安装 jsonschema，可在 C6 做完之后做一次性的交叉校验（不属于项目依赖、不写进 `pyproject.toml`）。
+- 版本 4.27.0（仓库 HEAD 的 `CHANGELOG.rst` 首条），提交 `c17aa66`，`requires-python >= 3.12`，依赖 `attrs`、`jsonschema-specifications`、`referencing`、`rpds-py`。HANDOFF 记的 4.26.0 是 PyPI 上的版本，两者不冲突（本项目两个版本都不用）。
+- 裁定：**不进项目依赖**。C6 按 SPEC 用 `tests/` 里一个只用标准库的最小校验函数（必填字段 + `additionalProperties`）。本机 `python3 -c "import jsonschema"` 虽不报错，但解析到的是没有分发元数据的命名空间包（`__file__` 为 `None`、`importlib.metadata.version("jsonschema")` 抛 `PackageNotFoundError`），**不可用**；按规则我们不在项目里装依赖，因此也不做安装后的交叉校验。
 - 学到的一条写法：schema 用 `additionalProperties: false` + `required` 的严格风格，与 codex 的 `review-output.schema.json` 一致，我们两个 schema 照此写。
 
 ## 4. openai/codex-plugin-cc（Apache-2.0）
@@ -129,4 +132,55 @@ node scripts/codex-companion.mjs cancel [job-id] [--json]
 - frictionless-py：除 `pyproject.toml` 外的源码**未读**（压缩包下载超时）。
 - codex-plugin-cc：headless 调用、`--json` 实际输出、额度消耗**均未实测**（不调模型）。
 - `PyModel/verdict-mcp` 子包依赖未查。
+- attest：只读了 `results.py` 与 `checks/claim_findings.py` 两个文件（结论只用到这两处）；未读其 docs 站与基准。
+- flow-next：只读了 README 与 `references/fix-gate-receipt.md`；未读 `impl-review` / `spec-completion-review` 的完整流程。
+- skill-codex：只读了 `skills/codex-bridge/SKILL.md`；未读其 MCP server 实现。
 - 各仓库"最近推送时间"只是 API 字段，不代表维护质量。
+
+## 9. 补充核实（按 `../BORROW_FINDINGS_20261213.md` C 节）
+
+> 这一节是 C0b 的补充：审查者已查过的三件（attest、flow-next、skill-codex）在这里读源码确认，并写清对我们实现的影响。
+
+### 9.1 attest（Apache-2.0，`peace-orefejo/attest`，提交 `9a4cc11`）
+
+读到的文件：`src/attest/results.py`、`src/attest/checks/claim_findings.py`、`pyproject.toml`（依赖 `anthropic`、`pydantic`、`typer`、`python-dotenv`、`instructor`、`regex`、`pyyaml`）。
+
+**它的结果形状**（`results.py` 原文）：
+
+- `Finding`：`severity`（`pass` | `warn` | `fail`）、`verdict`（字符串）、`subject`、`reason`、`evidence`（引文，可空）、`step`、`metadata`、`disposition`。
+- `CheckResult`：`check`、`passed`、`score`、`summary`、`findings[]`、`metadata`、`prompt_version`。
+- `Report`：`results[]`、`metadata`，以及计算字段 `overall_score`、`passed`、`checks_passed`、`verdict`（`pass` | `review` | `block`，取所有 finding 里最严的 disposition）、`blocking[]`、`scores`、`claim_coverage`。
+- 主张级三档（`claim_findings.py` L12–20）：`supported` → `pass`，`unsupported` → `fail`，`unverifiable` → `warn`。
+
+**两条值得借的规则**（原文语义）：
+
+1. `with_missing_claims()`（L113–127）："A verifier that drops claims must not make the answer look verified: a missing verdict is inconclusive (`checked` is false), never a pass."——**缺 verdict 记为 unverifiable，绝不算通过**。这正是我们"不确定必须写 unverifiable，不得猜"的现成先例。
+2. `claim_coverage`（`results.py` L131–150）：把"被核对的主张占比"与"得分"分开报——"1 claim checked out of 40 can still score 1.0"。我们的 bench 表里召回率与 false VERIFIED 本来就是分开的两列，口径一致。
+
+**对我们的影响**：
+
+- `schemas/review_report.schema.json` **保持 SPEC §8 的字段与四档不变**（`supported` | `refuted` | `unverifiable`），在 `PROTOCOL.md` 里加一张**映射表**：attest 的 `pass / review / block` ↔ 我们的四档 verdict；并注明它主张级用 `unsupported`、我们用 `refuted`（语义相同：证据不支持）。不直接改 SPEC 的枚举，因为 C6 的校验测试与 bench 的判定都按 SPEC 写。
+- README "相关工作"写清差异：attest 核对的是**智能体运行记录（工具输出）**，我们核对的是**分析产物包里的数值、样本量、方向、哈希**。
+- **不写"首创"**（HANDOFF 与 BORROW_FINDINGS 都要求）。
+
+### 9.2 flow-next（MIT，`gmickel/flow-next`，提交 `9316425`）
+
+- README L14："It can have Claude Code build a feature and Codex review it. To block the change, the reviewer has to show how it breaks. The builder fixes it and sends the change back for another look."；L115："By default, One looks for a reviewer from another model family. A reviewer rechecks the fixes."
+- 门禁凭据（`plugins/flow-next/references/fix-gate-receipt.md`）：只有"完整门禁命令 + 树干净 + 命令串完全一致"才发 receipt，**任何不确定就不发（fail closed）**，后续门禁宁可重跑。
+- 差异：它是**写代码**场景（spec → PR）的跨模型评审；我们面向**数据分析产物**（报告 + 主张 + 数据文件），不重叠。
+- 借一条思路：我们的 verify 报告带 `receipt`（复现命令 + 哈希），同样遵循"不确定就不发凭据"——报告里的 `pack_sha256` 与 `replay` 命令只由实际运行产生。
+
+### 9.3 skill-codex（MIT，`Arystos/skill-codex` 0.10.0，提交 `91b25a6`）
+
+读 `skills/codex-bridge/SKILL.md`（231 行）。它是经 MCP 工具 `codex_exec` 调 Codex CLI 的桥，**不是**我们用的 `codex-plugin-cc` 路径；只借它写"第二方意见"的规矩：
+
+1. 审查提示词固定要求结构化字段：severity、category、file/line、description、suggested fix，并明确"不要报风格问题""空审查是合法结果"。
+2. **审计每条 finding 再采信**：逐条分类 keep / rewrite / drop / new，只有带证据的才留下；"Codex is a peer, not an authority"。
+3. 修复循环**最多 3 轮**，防止额度失控。
+4. **Fail soft**：Codex 不可用（未装、认证过期、离线）就说明并继续，不卡住用户。
+
+这四条写进 `prompts/reviewer.md` 与 `skills/crosscheck/SKILL.md`：审查者必须按 schema 输出、每条 finding 引用 claim id 或行号、缺证据写 `unverifiable`、修复循环设上限、插件不可用时退化为人工交给任意第二模型。
+
+### 9.4 Callimachus（AGPL-3.0，`SNatangelo/Callimachus`）
+
+**只记录，不下载、不并入**（AGPL 只读和评估）。它做科学稿件的引用与论点核验，与本项目方向相邻；按 BORROW_FINDINGS 的要求由审查者评估。
