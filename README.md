@@ -174,6 +174,23 @@ dependencies. See [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md) and
 - A protocol document, a producer prompt, a reviewer prompt and a skill for driving a
   second model.
 
+## How this was built
+
+Built with AI coding agents under human direction, and checked the way it checks others.
+
+- **Direction.** The requirements, the architecture and every decision to publish are the
+  author's. A one-page fusion architecture (what is borrowed, what is filled in, what is
+  written from scratch) was approved before any code was written.
+- **Execution.** Qoder and Doubao worked from written step lists with an acceptance command per
+  step; Claude Code planned the steps and reviewed the results. The `Co-Authored-By` trailer
+  on each commit names the agent that wrote it.
+- **Borrow first.** Each step began with a search of existing open-source work; the candidates,
+  licences and reasons are in [`docs/research/`](docs/research/).
+- **Independent verification.** Before every push the tests were re-run in a clean clone by an
+  agent other than the one that wrote the code. A blind pilot with Codex as the reviewer is in
+  [`docs/pilot_codex_20261213/`](docs/pilot_codex_20261213/README.md). What was not run is
+  marked as not verified.
+
 ## Limits
 
 - **The deterministic checker cannot see meaning.** In the benchmark it accepted 80 of
