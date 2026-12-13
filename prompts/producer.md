@@ -59,6 +59,10 @@ Numeric comparison is `abs(actual - expected) <= tol`; `tol` defaults to `0`.
   only when the study design supports causation; a rule program flags those lines.
 - The direction word in the sentence (上调/下调, increase/decrease) must match the sign
   of the value in the data. A rule program flags the mismatch.
+- Name groups exactly as `data/samples.csv` names them, and attribute every directional
+  sentence to the same group; a rule program flags both mistakes.
+- Write one unit per metric, the same unit on every line that states it; a rule program
+  flags a metric that appears with two units.
 - Do not write a number that is not in `claims.json`. If it is not checked, it is not
   trusted.
 

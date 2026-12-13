@@ -5,9 +5,9 @@ report states from the data files, flags causal wording and direction errors wit
 plain rules, and measures both with an implanted-error benchmark — all in the Python
 standard library, with no model call and no dependency.
 
-中文摘要：crosscheck 是一个纯标准库的"AI 产出交叉审核"工具包。它把报告里每句带数字的结论写成可核对的主张（`claims.json`），用六个固定原语从数据文件重算并给出四档判定；用两条规则（非 AI）抓因果措辞与方向写反；再用一个植入 5 类错误、共 100 个包的基准，实测每个工具能抓到什么、抓不到什么。v0.1 不调用任何模型，AI 审查者那一栏留空待回填。
+中文摘要：crosscheck 是一个纯标准库的"AI 产出交叉审核"工具包。它把报告里每句带数字的结论写成可核对的主张（`claims.json`），用六个固定原语从数据文件重算并给出四档判定；用四条规则（非 AI）抓因果措辞、方向写反、组名不一致与单位不一致；再用一个植入 7 类错误、共 140 个包的基准，实测每个工具能抓到什么、抓不到什么。本仓库不调用任何模型，AI 审查者那一栏留空待回填。
 
-## Benchmark (real run, `seed=7`, `n=20`)
+## Benchmark (real run, `seed=7`, `n=20`, 7 error types)
 
 ```
 error_type           injected    verify   heuristic  false_VERIFIED
@@ -16,12 +16,23 @@ sample_n_wrong             20     20/20        0/20               0
 direction_flipped          20      0/20       20/20              20
 missing_reference         20     20/20        0/20               0
 unsupported_causal         20      0/20       20/20              20
+group_swap                 20      0/20       20/20              20
+unit_mismatch              20      0/20       20/20              20
 ai_reviewer (Codex)         -       TBD         TBD               -
 
 TBD = 待 Claude Code 回填（本仓库不调用任何模型，这一栏没有数字）
 clean packs: verify non-VERIFIED 0/280 results, heuristic findings 0
-false VERIFIED (verify accepted the injected claim): 40/100  95% Wilson upper bound 0.4980
+false VERIFIED (verify accepted the injected claim): 80/140  95% Wilson upper bound 0.6504
 ```
+
+Read the last line this way: the 80 accepted errors are all in the four rows `verify`
+cannot see by design (a flipped direction word, an unearned causal claim, a swapped group
+name, two units for one metric) — none of them changes a number. On the three rows it is
+built for it accepted 0 of 60 injected errors (95% Wilson upper bound 0.0602). The
+heuristic caught all 80 of the other kind, but its rules and the generator were written
+together, so that is a sanity check, not evidence of coverage on real reports. The
+paragraph below was written for the v0.1 five-type run (100 injected packs) and is kept
+unchanged.
 
 And what a broken pack looks like (`report.md` edited, one value changed in `data/de.csv`):
 
@@ -88,10 +99,12 @@ Verdicts: `VERIFIED`, `REFUTED`, `UNVERIFIABLE`, `INVALID`. The rule that matter
 constructive one: **a checker that cannot tell writes `UNVERIFIABLE`; it never guesses, and
 a claim that was never checked does not count as verified.**
 
-`heuristic-baseline` is two rules, not an AI, and says so in its output: H1 flags causal
+`heuristic-baseline` is four rules, not an AI, and says so in its output: H1 flags causal
 wording on a line that only shows an association, H2 flags a direction word that
-contradicts the sign of the value. A second model reviews what both programs cannot see;
-`prompts/reviewer.md` and `skills/crosscheck/SKILL.md` describe how, and
+contradicts the sign of the value, H3 flags group names the data does not have and
+directional sentences that attribute their direction to different groups, H4 flags one
+metric written with two different units. A second model reviews what both programs cannot
+see; `prompts/reviewer.md` and `skills/crosscheck/SKILL.md` describe how, and
 `schemas/review_report.schema.json` fixes the shape of its answer. Roles, data flow and
 field rules: [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
 
@@ -117,33 +130,36 @@ dependencies. See [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md) and
   mean with tolerance, sample count, and a number inside a quoted sentence.
 - Four verdicts with the constructive rule, and evidence that always carries both
   `expected` and `actual` on failure.
-- `heuristic-baseline`: two rules, explicitly not an AI, so the benchmark can compare a
+- `heuristic-baseline`: four rules, explicitly not an AI, so the benchmark can compare a
   rule program with a model on the same packs.
-- An implanted-error benchmark: 5 error types × 20 packs, a truth file, per-type recall,
+- An implanted-error benchmark: 7 error types × 20 packs, a truth file, per-type recall,
   clean-pack false positives, false VERIFIED and its 95% Wilson upper bound.
 - Two JSON Schemas (`claims`, `review_report`) and a standard-library subset validator
   that checks the generated packs against them.
+- An append-only ledger of review reports (`crosscheck ledger append` / `verify`).
 - A protocol document, a producer prompt, a reviewer prompt and a skill for driving a
   second model.
 
 ## Limits
 
-- **The deterministic checker cannot see meaning.** In the benchmark it accepted 40 of
-  100 implanted errors: a flipped direction word and an unearned causal claim both leave
-  the numbers intact. That is the whole reason a second model is part of the design.
-- **The heuristic is two rules.** It caught nothing in the three numeric rows, and its
+- **The deterministic checker cannot see meaning.** In the benchmark it accepted 80 of
+  140 implanted errors: a flipped direction word, an unearned causal claim, a swapped
+  group name and two units for one metric all leave the numbers intact. That is the whole
+  reason a second model is part of the design.
+- **The heuristic is four rules.** It caught nothing in the three numeric rows, and its
   0 false positives on clean packs is weak evidence, because the generator and the rules
   were written together. On a real report H1 will warn on legitimate causal sentences,
-  for example after an intervention; a warning is not an error.
+  for example after an intervention, and H3 on a report that discusses only one of several
+  groups; a warning is not an error.
 - **No AI reviewer was run.** The benchmark row is empty on purpose. Nothing in this
   repository calls a model, and no number for that row should be filled in from memory.
 - **The manifest is not checked**, and `claims.json` is not listed in it. Data edited
   after the manifest was written is caught only if a claim covers the file.
 - **The benchmark is small and synthetic**: one pack shape, 20 injections per type, one
-  seed, and no real analysis. Two further error types (swapped group names, mismatched
-  units) are deferred to v0.2.
-- **Not in v0.1**: the ledger command (its format is specified), claim dependencies and
-  invalidation, an interface for importing an external review, CI.
+  seed, and no real analysis.
+- **Still not implemented**: claim dependencies and invalidation, an interface for
+  importing an external review, CI. The ledger command and the two extra error types
+  arrived in v0.2.
 - **Schema validation** uses a small standard-library subset validator, not a full JSON
   Schema implementation; it covers the keywords these two schemas use.
 

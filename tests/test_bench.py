@@ -6,7 +6,12 @@ import unittest
 from pathlib import Path
 
 from crosscheck.bench import ERROR_TYPES, build_packs, format_table, run_bench
+from crosscheck.heuristic import run_heuristics
 from crosscheck.stats import wilson_upper
+from crosscheck.verify import VERIFIED, verify_pack
+
+DATA_ERRORS = ("number_changed", "sample_n_wrong", "missing_reference")
+WORDING_ERRORS = ("direction_flipped", "unsupported_causal", "group_swap", "unit_mismatch")
 
 
 class TestWilsonUpper(unittest.TestCase):
@@ -41,13 +46,18 @@ class BenchTestCase(unittest.TestCase):
 
 
 class TestInjection(BenchTestCase):
-    def test_truth_has_one_hundred_entries(self):
+    def test_truth_has_one_entry_per_injected_pack(self):
         out, report = self.bench(7, 20)
         truth = json.loads((out / "truth.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(truth), 100)
-        self.assertEqual(report["injected_packs"], 100)
+        self.assertEqual(len(truth), len(ERROR_TYPES) * 20)
+        self.assertEqual(report["injected_packs"], len(ERROR_TYPES) * 20)
         self.assertEqual(report["clean_packs"], 20)
         self.assertEqual({t["error_type"] for t in truth}, set(ERROR_TYPES))
+
+    def test_seven_error_types(self):
+        self.assertEqual(len(ERROR_TYPES), 7)
+        self.assertIn("group_swap", ERROR_TYPES)
+        self.assertIn("unit_mismatch", ERROR_TYPES)
 
     def test_every_injected_pack_differs_from_its_clean_source(self):
         tmp = tempfile.TemporaryDirectory()
@@ -64,6 +74,54 @@ class TestInjection(BenchTestCase):
             self.assertTrue(differs, entry["case"])
 
 
+class TestNewInjectors(BenchTestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.out = Path(tmp.name) / "bench_out"
+        cls.clean, cls.truth = build_packs(cls.out, 7, 2)
+
+    def cases(self, error_type):
+        return [t for t in self.truth if t["error_type"] == error_type]
+
+    def test_group_swap_keeps_every_value_verified(self):
+        for entry in self.cases("group_swap"):
+            pack_dir = self.out / "injected" / entry["case"]
+            results = verify_pack(pack_dir)["results"]
+            self.assertTrue(all(r["verdict"] == VERIFIED for r in results), entry["case"])
+            rules = {f["rule"] for f in run_heuristics(pack_dir)["findings"]}
+            self.assertEqual(rules, {"H3"}, entry["case"])
+            self.assertIsNotNone(entry["claim_id"])
+            self.assertIsNotNone(entry["line"])
+
+    def test_unit_mismatch_keeps_every_value_verified(self):
+        for entry in self.cases("unit_mismatch"):
+            pack_dir = self.out / "injected" / entry["case"]
+            results = verify_pack(pack_dir)["results"]
+            self.assertTrue(all(r["verdict"] == VERIFIED for r in results), entry["case"])
+            findings = run_heuristics(pack_dir)["findings"]
+            self.assertEqual({f["rule"] for f in findings}, {"H4"}, entry["case"])
+            self.assertTrue(any(f["line"] == entry["line"] for f in findings), entry["case"])
+
+    def test_group_swap_changes_exactly_one_report_line(self):
+        for entry in self.cases("group_swap"):
+            index = int(entry["case"].rsplit("_", 1)[1])
+            injected = (self.out / "injected" / entry["case"] / "report.md").read_text(
+                encoding="utf-8").splitlines()
+            clean = (self.clean[index] / "report.md").read_text(encoding="utf-8").splitlines()
+            changed = [n for n, (a, b) in enumerate(zip(injected, clean), start=1) if a != b]
+            self.assertEqual(changed, [entry["line"]], entry["case"])
+
+    def test_unit_mismatch_writes_two_different_units(self):
+        for entry in self.cases("unit_mismatch"):
+            lines = (self.out / "injected" / entry["case"] / "report.md").read_text(
+                encoding="utf-8").splitlines()
+            units = {part for line in lines for part in line.split() if part.rstrip("。") in
+                     ("mg", "g", "ml", "L", "mm", "cm", "μg")}
+            self.assertEqual(len(units), 2, entry["case"])
+
+
 class TestScoring(BenchTestCase):
     @classmethod
     def setUpClass(cls):
@@ -73,17 +131,17 @@ class TestScoring(BenchTestCase):
         cls.report = run_bench(7, 4, cls.out)
 
     def test_verify_catches_the_three_data_errors(self):
-        for error_type in ("number_changed", "sample_n_wrong", "missing_reference"):
+        for error_type in DATA_ERRORS:
             self.assertEqual(self.row(self.report, error_type)["verify_detected"], 4, error_type)
 
-    def test_heuristic_catches_the_two_wording_errors(self):
-        for error_type in ("direction_flipped", "unsupported_causal"):
+    def test_heuristic_catches_the_four_wording_errors(self):
+        for error_type in WORDING_ERRORS:
             self.assertEqual(self.row(self.report, error_type)["heuristic_detected"], 4, error_type)
 
     def test_tools_do_not_catch_each_others_errors(self):
-        for error_type in ("number_changed", "sample_n_wrong", "missing_reference"):
+        for error_type in DATA_ERRORS:
             self.assertEqual(self.row(self.report, error_type)["heuristic_detected"], 0, error_type)
-        for error_type in ("direction_flipped", "unsupported_causal"):
+        for error_type in WORDING_ERRORS:
             self.assertEqual(self.row(self.report, error_type)["verify_detected"], 0, error_type)
 
     def test_clean_packs_have_no_false_positives(self):
@@ -93,9 +151,9 @@ class TestScoring(BenchTestCase):
 
     def test_false_verified_is_reported_honestly(self):
         fv = self.report["false_verified"]
-        self.assertEqual(fv["n"], 20)
-        self.assertEqual(fv["k"], 8)  # direction_flipped + unsupported_causal
-        self.assertAlmostEqual(fv["wilson_upper_95"], wilson_upper(8, 20), places=9)
+        self.assertEqual(fv["n"], len(ERROR_TYPES) * 4)
+        self.assertEqual(fv["k"], len(WORDING_ERRORS) * 4)
+        self.assertAlmostEqual(fv["wilson_upper_95"], wilson_upper(16, 28), places=9)
 
     def test_ai_reviewer_column_is_not_a_number(self):
         self.assertIn("待 Claude Code 回填", self.report["ai_reviewer"])

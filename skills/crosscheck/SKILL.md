@@ -115,7 +115,8 @@ Never fill the reviewer column of the benchmark, or a review report, from memory
 
 ## 3. What the two programs do not do
 
-`verify` recomputes six kinds of values and nothing else; it cannot see a direction word
-or an unearned causal claim. `heuristic-baseline` is two rules, not an AI, and its output
-says so (`"is_ai": false`). The reviewer exists for the rest. See `docs/BENCHMARK.md`
-for what each of them missed on the implanted-error run.
+`verify` recomputes six kinds of values and nothing else; it cannot see a direction word,
+an unearned causal claim, a swapped group name or two units for one metric.
+`heuristic-baseline` is four rules, not an AI, and its output says so (`"is_ai": false`).
+The reviewer exists for the rest. See `docs/BENCHMARK.md` for what each of them missed on
+the implanted-error run.

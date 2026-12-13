@@ -32,7 +32,7 @@ def build_parser():
 
     heuristic = sub.add_parser(
         "heuristic-baseline",
-        help="rule-based baseline (not an AI): causal wording and direction signs",
+        help="rule-based baseline (not an AI): causal wording, direction signs, group names, units",
     )
     heuristic.add_argument("pack_dir", help="artifact pack directory")
     heuristic.add_argument("--out", help="write the JSON report to this file")

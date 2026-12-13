@@ -1,12 +1,16 @@
-"""heuristic-baseline: two rule programs, **not an AI** (SPEC_V01 §5).
+"""heuristic-baseline: four rule programs, **not an AI** (SPEC_V01 §5, H3/H4 in v0.2).
 
 H1  causal wording in ``report.md`` that is not hedged as correlation
 H2  direction signs: ``asserts_direction`` and the report line against the data
+H3  group names: the report against ``data/samples.csv``, and whether every
+    directional sentence attributes its direction to the same group
+H4  units: the same metric written with two different units
 
 The output always carries ``"is_ai": false`` so the result is never read as a
 model's opinion.
 """
 
+import csv
 import re
 
 from .pack import Pack, PackError, load_claims
@@ -48,6 +52,18 @@ def _word_re(words):
 
 UP_RE = _word_re(UP_WORDS)
 DOWN_RE = _word_re(DOWN_WORDS)
+
+GROUP_RE = re.compile(r"([A-Za-z0-9_]{1,12})\s*组")
+# Longest alternatives first so that "mmol" is not read as "m" and "μg" not as "g".
+UNIT_WORDS = ("μmol", "mmol", "小时", "分钟", "μg", "ug", "ng", "pg", "mg", "kg", "ml", "mL",
+              "mm", "cm", "例", "个", "次", "倍", "天", "秒", "%", "g", "L", "m")
+NUMBER_UNIT_RE = re.compile(
+    r"(?P<num>[-+]?\d[\d,]*\.?\d*)\s*(?P<unit>" + "|".join(re.escape(w) for w in UNIT_WORDS) + r")?"
+)
+ASCII_TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_.\-]*")
+DIGIT_RE = re.compile(r"[\d.]+")
+# Characters that connect a metric name to its number and carry no meaning of their own.
+CONNECTOR_CHARS = "为是=＝:：约达共有，,、；;（()）的 \t　"
 
 
 def finding(rule, claim_id, line, severity, message):
@@ -132,8 +148,118 @@ def _locator_text(pack, cache, locator):
     return lines[line - 1] if 1 <= line <= len(lines) else None
 
 
+def group_names(text):
+    """Group tokens written as ``<name> 组`` in one line."""
+    return [match.group(1) for match in GROUP_RE.finditer(text)]
+
+
+def data_groups(pack):
+    """The group values of ``data/samples.csv``; ``None`` when it has no group column."""
+    try:
+        header, rows = pack.read_csv("data/samples.csv")
+    except (OSError, UnicodeDecodeError, csv.Error, PackError):
+        return None
+    if "group" not in header:
+        return None
+    return {row.get("group") for row in rows if row.get("group")}
+
+
+def _metric(prefix):
+    """The metric name in front of a number: identifiers and digits removed."""
+    text = ASCII_TOKEN_RE.sub(" ", prefix)
+    text = DIGIT_RE.sub(" ", text)
+    text = text.strip(CONNECTOR_CHARS)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def extract_number_units(line):
+    """Return ``(metric, number, unit, start, end)`` for every number on a line.
+
+    ``unit`` is ``""`` when nothing in ``UNIT_WORDS`` follows the number, and
+    ``metric`` is ``""`` when the text in front of the number carries no name
+    (for example the ``2`` inside ``log2FC``).
+    """
+    found = []
+    for match in NUMBER_UNIT_RE.finditer(line):
+        found.append((_metric(line[:match.start()]), match.group("num"),
+                      match.group("unit") or "", match.start("num"), match.end("num")))
+    return found
+
+
+def check_group_names(pack, report_lines, claim_at_line):
+    """H3a: group names in the report against the group column of the data."""
+    known = data_groups(pack)
+    if not known:
+        return []
+    findings = []
+    mentioned = set()
+    for number, text in enumerate(report_lines, start=1):
+        for name in group_names(text):
+            mentioned.add(name)
+            if name not in known:
+                findings.append(finding(
+                    "H3", claim_at_line.get(number), number, WARN,
+                    f"group {name!r} is not in data/samples.csv",
+                ))
+    missing = sorted(known - mentioned)
+    if missing and mentioned:
+        findings.append(finding(
+            "H3", None, None, WARN,
+            f"data/samples.csv has group(s) {', '.join(missing)} the report never mentions",
+        ))
+    return findings
+
+
+def check_group_attribution(pack, claims, cache):
+    """H3b: directional sentences must attribute the direction to the same group."""
+    entries = []
+    for claim in claims:
+        if not isinstance(claim, dict) or claim.get("asserts_direction") not in ("up", "down"):
+            continue
+        text = _locator_text(pack, cache, claim.get("locator"))
+        _, line = parse_locator(claim.get("locator"))
+        if text is None or line is None:
+            continue
+        names = sorted(set(group_names(text)))
+        if len(names) == 1:
+            entries.append((claim.get("id"), line, names[0]))
+    groups = {group for _, _, group in entries}
+    if len(groups) < 2:
+        return []
+    findings = []
+    for claim_id, line, group in entries:
+        others = ", ".join(sorted(groups - {group}))
+        findings.append(finding(
+            "H3", claim_id, line, WARN,
+            f"this sentence attributes the direction to group {group!r}, "
+            f"while other directional sentences use {others}",
+        ))
+    return findings
+
+
+def check_units(report_lines, claim_at_line):
+    """H4: the same metric written with two different units."""
+    per_metric = {}
+    for number, text in enumerate(report_lines, start=1):
+        for metric, _number, unit, _start, _end in extract_number_units(text):
+            if not metric or not unit:
+                continue
+            per_metric.setdefault(metric, {}).setdefault(unit, set()).add(number)
+    findings = []
+    for metric, units in sorted(per_metric.items()):
+        if len(units) < 2:
+            continue
+        listed = ", ".join(sorted(units))
+        for number in sorted({n for numbers in units.values() for n in numbers}):
+            findings.append(finding(
+                "H4", claim_at_line.get(number), number, WARN,
+                f"metric {metric!r} is written with different units in the report: {listed}",
+            ))
+    return findings
+
+
 def run_heuristics(pack_dir):
-    """Run H1 and H2 over a pack and return the report dict."""
+    """Run H1 to H4 over a pack and return the report dict."""
     pack = Pack(pack_dir)
     claims = load_claims(pack)
     try:
@@ -158,6 +284,10 @@ def run_heuristics(pack_dir):
         line_text = _locator_text(pack, cache, claim.get("locator"))
         findings.extend(check_direction(pack, claim, line_text))
 
+    findings.extend(check_group_names(pack, report_lines, claim_at_line))
+    findings.extend(check_group_attribution(pack, claims, cache))
+    findings.extend(check_units(report_lines, claim_at_line))
+
     return {"tool": TOOL, "is_ai": False, "findings": findings}
 
 
@@ -173,4 +303,5 @@ def exit_code(findings):
 def format_finding(item):
     """One terminal line per finding."""
     claim = item["claim_id"] or "-"
-    return f"{item['rule']} {claim} line {item['line']} {item['severity']}: {item['message']}"
+    where = f"line {item['line']}" if item["line"] is not None else "report"
+    return f"{item['rule']} {claim} {where} {item['severity']}: {item['message']}"

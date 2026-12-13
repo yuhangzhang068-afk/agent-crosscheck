@@ -1,4 +1,4 @@
-"""Implanted-error benchmark (SPEC_V01 §7).
+"""Implanted-error benchmark (SPEC_V01 §7, two more error types in v0.2).
 
 Clean synthetic packs get one known error implanted each; both tools then run on
 every pack and are scored against the recorded truth. The numbers in the README
@@ -13,8 +13,8 @@ import re
 import shutil
 from pathlib import Path
 
-from .heuristic import run_heuristics
-from .pack import PackError
+from .heuristic import data_groups, extract_number_units, group_names, run_heuristics
+from .pack import Pack, PackError
 from .stats import wilson_upper
 from .verify import VERIFIED, verify_pack
 
@@ -24,10 +24,14 @@ ERROR_TYPES = (
     "direction_flipped",
     "missing_reference",
     "unsupported_causal",
+    "group_swap",
+    "unit_mismatch",
 )
 AI_REVIEWER = "待 Claude Code 回填"
 NUMBER_RE = re.compile(r"[-+]?\d[\d,]*\.?\d*")
 ROOT = Path(__file__).resolve().parents[1]
+# Two units that do not belong to the same quantity, written on two lines of one metric.
+UNIT_PAIRS = (("mg", "g"), ("ml", "L"), ("mm", "cm"), ("μg", "mg"))
 
 
 class BenchError(Exception):
@@ -223,17 +227,91 @@ def inject_unsupported_causal(pack_dir, rng):
     return {"claim_id": claim_id, "line": line_no}
 
 
+def inject_group_swap(pack_dir, rng):
+    """Swap the two group names on one report line that names exactly one group.
+
+    The data is untouched, so every value claim still verifies; what changed is
+    which group the sentence attributes the direction to.
+    """
+    pack = Pack(pack_dir)
+    groups = data_groups(pack)
+    if not groups or len(groups) != 2:
+        raise BenchError("group_swap needs exactly two groups in data/samples.csv")
+    first, second = sorted(groups)
+    claims = _read_claims(pack_dir)
+    directional_lines = {
+        _locator_line(claim) for claim in claims
+        if claim.get("asserts_direction") in ("up", "down")
+    }
+    lines = _report_lines(pack_dir)
+    candidates = []
+    for number, text in enumerate(lines, start=1):
+        named = set(group_names(text))
+        if len(named) == 1 and named <= groups:
+            candidates.append((number, number in directional_lines))
+    if not candidates:
+        raise BenchError("report has no line that names exactly one group")
+    preferred = [number for number, is_directional in candidates if is_directional]
+    line_no = rng.choice(preferred or [number for number, _ in candidates])
+
+    pattern = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(g) for g in (first, second))
+                         + r")(\s*组)")
+    swapped = pattern.sub(
+        lambda m: f"{second if m.group(1) == first else first}{m.group(2)}",
+        lines[line_no - 1],
+    )
+    if swapped == lines[line_no - 1]:
+        raise BenchError(f"no group name to swap on report line {line_no}")
+    lines[line_no - 1] = swapped
+    _write_report_lines(pack_dir, lines)
+    claim_id = next((c["id"] for c in claims if _locator_line(c) == line_no), None)
+    return {"claim_id": claim_id, "line": line_no}
+
+
+def inject_unit_mismatch(pack_dir, rng):
+    """Write two different units on two lines that state the same metric.
+
+    The numbers stay as they are, so every value claim still verifies; only the
+    unit next to them becomes inconsistent between the two lines.
+    """
+    lines = _report_lines(pack_dir)
+    per_metric = {}
+    for number, text in enumerate(lines, start=1):
+        for metric, _number, unit, start, end in extract_number_units(text):
+            if metric and not unit:
+                per_metric.setdefault(metric, {}).setdefault(number, (start, end))
+    usable = {metric: spots for metric, spots in per_metric.items() if len(spots) >= 2}
+    if not usable:
+        raise BenchError("report has no metric stated on two lines without a unit")
+    metric = rng.choice(sorted(usable))
+    chosen = sorted(rng.sample(sorted(usable[metric]), 2))
+    first_unit, second_unit = rng.choice(UNIT_PAIRS)
+    for number, unit in zip(chosen, (first_unit, second_unit)):
+        start, end = usable[metric][number]
+        lines[number - 1] = lines[number - 1][:end] + f" {unit}" + lines[number - 1][end:]
+    _write_report_lines(pack_dir, lines)
+    claim_id = next((c["id"] for c in _read_claims(pack_dir)
+                     if _locator_line(c) == chosen[0]), None)
+    return {"claim_id": claim_id, "line": chosen[0]}
+
+
 INJECTORS = {
     "number_changed": inject_number_changed,
     "sample_n_wrong": inject_sample_n_wrong,
     "direction_flipped": inject_direction_flipped,
     "missing_reference": inject_missing_reference,
     "unsupported_causal": inject_unsupported_causal,
+    "group_swap": inject_group_swap,
+    "unit_mismatch": inject_unit_mismatch,
 }
 
 
 def build_packs(out_dir, seed, n):
-    """Write ``n`` clean packs and ``5 * n`` injected packs; return ``(clean, truth)``."""
+    """Write ``n`` clean packs and ``len(ERROR_TYPES) * n`` injected packs.
+
+    Returns ``(clean, truth)``; every truth entry names the case directory, the
+    error type, the altered claim and the altered report line.
+    """
     out = Path(out_dir)
     for name in ("clean", "injected"):
         if (out / name).exists():

@@ -14,7 +14,7 @@ and the two schemas. It does not call any model.
 |---|---|---|---|
 | Producer | an AI agent writing an analysis (e.g. Claude Code) | writes `report.md`, `claims.json`, `data/*.csv`, `manifest.json` | change data after the claims are written; edit its own verdicts |
 | Deterministic checker | `python3 -m crosscheck verify` | recomputes values from the pack with six fixed primitives | call a model; infer a value it cannot read |
-| Heuristic baseline | `python3 -m crosscheck heuristic-baseline` | two rules: causal wording (H1), direction sign (H2) | be described as an AI; its output carries `"is_ai": false` |
+| Heuristic baseline | `python3 -m crosscheck heuristic-baseline` | four rules: causal wording (H1), direction sign (H2), group names (H3), units (H4) | be described as an AI; its output carries `"is_ai": false` |
 | AI reviewer | a second, independent model (e.g. Codex via `codex-plugin-cc`) | reads the pack plus both reports, writes a review report | modify files in the pack; report style issues |
 
 The producer and the AI reviewer must not be the same model session.
