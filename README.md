@@ -25,14 +25,12 @@ clean packs: verify non-VERIFIED 0/280 results, heuristic findings 0
 false VERIFIED (verify accepted the injected claim): 80/140  95% Wilson upper bound 0.6504
 ```
 
-Read the last line this way: the 80 accepted errors are all in the four rows `verify`
+How to read the last line: the 80 accepted errors are all in the four rows `verify`
 cannot see by design (a flipped direction word, an unearned causal claim, a swapped group
 name, two units for one metric) — none of them changes a number. On the three rows it is
 built for it accepted 0 of 60 injected errors (95% Wilson upper bound 0.0602). The
 heuristic caught all 80 of the other kind, but its rules and the generator were written
-together, so that is a sanity check, not evidence of coverage on real reports. The
-paragraph below was written for the v0.1 five-type run (100 injected packs) and is kept
-unchanged.
+together, so that is a sanity check, not evidence of coverage on real reports.
 
 And what a broken pack looks like (`report.md` edited, one value changed in `data/de.csv`):
 
@@ -41,12 +39,6 @@ And what a broken pack looks like (`report.md` edited, one value changed in `dat
 ✗ C003 csv_cell REFUTED  expected=1.315 actual=9.9  (value differs)
 10/14 VERIFIED, 2 REFUTED, 2 UNVERIFIABLE, 0 INVALID
 ```
-
-How to read the last line: the 40 accepted errors are all in the two rows `verify` cannot
-see by design (a flipped direction word, an unearned causal claim). On the three rows it
-is built for, it accepted 0 of 60 injected errors (95% Wilson upper bound 0.060). The
-heuristic caught all 40 of the other kind, but its rules and the generator were written
-together, so that is a sanity check, not evidence of coverage on real reports.
 
 Details and the per-row verdicts: [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 
