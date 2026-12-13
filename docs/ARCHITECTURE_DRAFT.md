@@ -22,8 +22,8 @@
 - `codex-plugin-cc` 的 `/codex:review`：**不用**。它只审 git 状态（working-tree / branch diff）、只读、不接受自定义关注点，审不了非 diff 的产物包。
 - `codex-plugin-cc` 的 review gate（Stop hook）：**不启用**。README 自带警告，可能形成长时间 Claude/Codex 循环并快速消耗额度。
 - LLM 评估框架（promptfoo / deepeval / ragas / inspect_ai / openai-evals）：**不采用**。它们靠 LLM 打分并引入第三方依赖，与"不调模型、纯标准库、确定性可测"冲突。只借一个概念：faithfulness＝结论能否由证据推出。
-- Claude Code 自带 review 类技能：**未验证**，不写进架构。
-- `AgentClaimGuard`（Apache-2.0）：是"准入闸门"，不判断真伪；不采用实现，只在 README 里说明差异。
+- Claude Code 自带 `/code-review`：**已确认不采用**。据作者环境的技能说明，它针对当前 diff 或指定 PR／分支／路径，与 `/codex:review` 同类，审不了产物包。来源是技能说明，**未实测**。
+- `AgentClaimGuard`（Apache-2.0）：**确实不适用**作 L2 底座，源码级依据见 §6；只借三处字段设计。
 
 ## 2. 它们之间怎么连（数据流）
 
@@ -74,7 +74,7 @@ L6 bench（旁路，不进主流程）
 | `README.md` | 文档 | ~200 行 | Built on / What we added 两栏、实测基准表、诚实限制 |
 | 测试 + CI | Python + yml | 300–400 行 + ~30 行 | 只在 ubuntu 跑标准库测试 |
 
-合计约 2500–3500 行，其中代码约 1500–2200 行。全部是文件与标准库脚本：没有服务器、数据库、网页。
+合计约 2500–3500 行，其中代码约 1500–2200 行。全部是文件与标准库脚本：没有服务器、数据库、网页。本表是**全量规模**；v0.1 的最小路径与 v0.2 的推迟项见 §7。
 
 ## 4. 已知风险与未验证假设
 
@@ -90,10 +90,117 @@ L6 bench（旁路，不进主流程）
 - **R5 语义类召回率本地无数字**：L4 结果由 Claude Code 在作者机器上回填；L6 本地只给 L2 与 L3 两个数字，并明确写出"确定性检查抓不住的比例"与"启发式基线抓不住的比例"。
 - **R6 L3 被误读成 AI**：命名与文档统一为 `heuristic-baseline`，输出文件、报告表、README 均不得与 AI 结果混排。
 - **R7 Python 版本**：本机 3.14.4，X6 的 CI 版本需对齐。
-- **R8 未验证清单（沿用 SURVEY §4）**：PAL `clink` 认证方式、Claude Code 自带 review 类技能、AgentClaimGuard 字段细节、`claude-in-codex`（仓库名搜索无结果）。
+- **R8 仍未验证**：PAL `clink` 的认证方式（是否复用 Codex CLI 登录态）；`claude-in-codex`（仓库名搜索无结果）。已解除：Claude Code 自带 `/code-review`（见 §1）、AgentClaimGuard 的字段与实现（见 §6）。
 
-## 5. 需要作者拍板
+## 5. 裁定状态
 
-1. 是否采纳 L4 落点为 `/codex:adversarial-review` 或 `/codex:rescue`（而非 `/codex:review`）。
-2. 是否新增 `crosscheck ledger` 这个小命令（schema 校验 + 追加 JSONL）。原里程碑把台账写在 X1 的文档要求里，没有单列命令；没有它，"报告哈希入台账"只能靠人工。
-3. 架构是否批准。批准后进入 X1（只写 `docs/PROTOCOL.md` 与 schema，不写检查器代码）。
+已裁定：L4 落点用 `/codex:adversarial-review` 或 `/codex:rescue`（采纳）；新增 `crosscheck ledger`（批准）；架构有条件批准。
+
+待裁定（见 §7.3）：`crosscheck ledger` 是否随 v0.1 一起做；heuristic-baseline 在 v0.1 只做 2 类规则是否接受；bench 在 v0.1 只植入 5 类错误是否接受。
+
+## 6. AgentClaimGuard 与 reverify 的实测评估（2026-12-13）
+
+### 6.0 读了什么
+
+- **AgentClaimGuard** `main` 分支源码（codeload 压缩包取到临时目录，**未安装、未运行**）：README 全文 395 行；`pyproject.toml`；`agentclaimguard/core/` 全部 7 个模块（claim / evidence / tool_result / result / policy / verifier / runtime）；`agentclaimguard/validators/` 全部 5 个模块；`extractors/claims.py` 前 60 行；`policies/generic_numeric.yaml`；`examples/numeric_conclusion/`（`policy.yaml`、`sample_blocked.json`）；`docs/concepts.md`、`docs/limitations.md`、`docs/support_checkers.md`、`docs/schema_spec.md`、`docs/evaluation.md`。README 引用的 9 个文件逐个核对，全部存在。
+- **reverify** `main` 分支源码（同样方式）：`pyproject.toml`；`reverify/verifier.py` 的 verdict 常量、`Claim` dataclass、`Verifier.verify` / `verify_all` / `receipt` / `_result` / `_apply_dependencies` / `summarize` / `claim_key`；`reverify/ledger.py` 的记录结构与 `_EVIDENCE_KEEP`；`EXAMPLE.md` 前 50 行；`BENCHMARK.md` 的指标定义行。
+- 未安装的原因：AgentClaimGuard 运行依赖 pydantic 与 PyYAML，按规则 5 装之前须先问作者；结论已由源码确定，试装不改变结论。
+
+### 6.1 AgentClaimGuard：结论 = 确实不适用（作 L2 底座）
+
+字段（`core/claim.py`、`core/evidence.py`、`core/tool_result.py` 原文）：
+
+```
+Claim      : id, text, type, verdict(可选上游), evidence_refs[], tool_result_refs[], confidence(0–1), metadata{}
+Evidence   : id, type, source, locator, content(str), metadata{}
+ToolResult : id, tool_name, status(success|error|skipped), input, output, evidence_refs[], metadata{}
+```
+
+五个 validator 全部读完，做的事只有这些：
+
+| validator | 实际检查 |
+|---|---|
+| citation_binding | `evidence_refs` / `tool_result_refs` 是否都能在表里找到 |
+| evidence_required | 引用到的证据里，某 `type` 的条数是否 ≥ `min_count` |
+| tool_required | 某 `tool_name` 的结果是否存在且 `status == "success"` |
+| forbidden_verdict | 无引用／数值主张无工具结果／无证据却给确定性 verdict／以 `model_memory` 为权威 |
+| conflict_check | 证据 `metadata` 里显式标注的冲突 |
+
+**没有一个比较数值。** `locator` 是纯字符串，没有任何代码解释它；`content` 是自由文本，不解析。
+
+决定性证据（`docs/limitations.md` 原文）："It does not independently recalculate the business metric unless a calculator tool result is provided and referenced."——即使提供了工具结果，它也只检查 `status == "success"`，不重算。它的 numeric 示例（`examples/numeric_conclusion/sample_blocked.json`）：主张"Revenue increased by 15%"配两条 `source_fact`、不配 calculator 结果 → `blocked / tool_required / insufficient_evidence`。115 与 100 是否等于 15%，它从不看。
+
+**回答三个问题：**
+
+1. **能否作 L2 底座、只补我们的原语？** 不能。文件哈希、CSV 单元格值、行列数、带容差均值、文本数值一致、样本量 n——六个原语都需要"取实际值 → 比较 → 容差"，它一个都不提供。以它为底座等于我们写全部核心逻辑，只借到 pydantic 模型与 YAML 策略加载器。
+2. **与 `claims.json` 是否兼容？改我们的格式去适配它是否更划算？** 不兼容，且不划算。
+   - 兼容的四处：稳定 id、`type` 作策略键、`confidence` 0–1、`metadata` 逃生舱、`evidence_refs` 引用式绑定（不内联证据）——这几点我们本来就要做。
+   - 不兼容的三处关键：① 它是 claims + evidence + tool_results **三张表**，证据内容放在 `Evidence.content` 自由文本里，我们要的是**结构化证据指针 + 期望值 + 容差**；② 它的 `verdict` 是"上游给的 verdict"（可为空），输出 status 是 8 档（passed / blocked / need_check / insufficient_evidence / conflicting_evidence / tool_required / tool_error / repair_required），语义是"是否允许输出"，不是"主张是否被证据支持"；③ 它没有 `depends_on`、没有 `observe`、没有 severity / rationale / suggested_fix。
+   - 适配代价：引入 pydantic + PyYAML（放弃纯标准库）；把证据指针塞进 `metadata`（它不解释）；把期望值与容差塞进 `ToolResult.input/output` 假装成工具结果（它只看 status）。形似神不似，还丢掉最核心的确定性比较。
+3. **依赖、许可证、安装方式对"纯标准库"的影响**：许可证 Apache-2.0（`pyproject.toml` 的 `license = "Apache-2.0"`；README 末尾 "Copyright 2026 Hao Peng (彭浩)"），可借鉴字段设计并致谢。安装方式是 `pip install agentclaimguard`（PyPI），可选 extras 含 fastapi / langgraph / langchain。**运行依赖 `pydantic>=2.6` 与 `PyYAML>=6.0`，不是纯标准库**；`requires-python >= 3.10`。要用它当运行时底座就得放弃纯标准库，并按规则 5 在工作区虚拟环境里装（需你批准）。我没有安装。
+
+**仍然借它三处**（写进 PROTOCOL 的字段对照）：Claim 的 `id / type / confidence / metadata` 骨架；`evidence_refs` 引用式绑定；`Violation` 的 `claim_id / type / message / required / found / refs / details`——其中 `required` 与 `found` 这一对，正是我们"期望值 vs 实际值"要的东西。
+
+**顺带发现**：它 `docs/support_checkers.md` 的 v0.5 设计稿里，`SupportCheckResult.status` 是 `supported | unsupported | contradicted | unknown`，与我们的四档几乎同构，说明四档设计是已知模式。建议第三档仍叫 `unverifiable` 而不改成 `unknown`：建设性规则要求"不确定必须用 unverifiable"，语义更明确。
+
+### 6.2 reverify：结论 = 借格式
+
+版本 0.11.0，MIT，`requires-python >= 3.8`，**`dependencies = []`**（纯标准库核心；capstone / unicorn / lief / z3 / angr 都是可选升级）。借它的格式零依赖负担。
+
+主张格式（`verifier.py` 的 `Claim` 原文）：`{kind, params, note, id, depends_on, observe}`。`kind` 是固定原语名（`SUPPORTED` 元组列了 22 个，如 `bytes_at`、`export_present`），`params` 是该原语的参数。**这与"固定 6–8 个检查原语、不做通用表达式求值"是同一个设计**，我们的核心设计决策有现成先例，字段名可直接对齐。
+
+结果记录（`_result()` 原文）：`{id, kind, note, depends_on, verdict, detail, evidence, params}`，verdict 取 `VERIFIED / REFUTED / INCONCLUSIVE / OBSERVED / INVALIDATED`。
+
+**建议对齐的六处：**
+
+| reverify 的做法 | 我们的对应 |
+|---|---|
+| `kind` + `params` 固定原语 | `claims.json` 的 `kind` + `params`，只允许 6–8 个 kind |
+| `evidence` 是**结构化 dict**，失败时同时带 `expected` 与 `actual`（还会给"最接近的候选"这类旁证） | 我们的 evidence 必须是结构化对象，含 expected / actual / tolerance |
+| `note` 永不参与判定、单独渲染 | `rationale` / `suggested_fix` 归入同一类"不参与判定"的字段 |
+| `depends_on` + `INVALIDATED`（依赖被推翻则下游作废，并保留 `verdict_before_invalidation`） | "样本量 n 错了 → 均值与百分比结论一并作废" |
+| `observe: true`（不主张值，只让工具报值） | 报告没写这个数值时先观察，再判 unverifiable |
+| `receipt()`：产物 sha256 + 工具版本 + Python + 平台 + 生成时间 + 复现命令 | 台账的"可复现凭据"字段 |
+
+**基准口径也借**：`BENCHMARK.md` 把 **false VERIFIED（错误主张被接受）** 当作安全失败、要求为 0，并给 95% Wilson 上界来解释"0 of N 说明了什么、没说明什么"。我们的 bench 除了召回率与精确率，应照抄这个诚实口径。
+
+**不借它的两处**：`kind` 全是二进制逆向专用（字节、节区、导出表、模拟执行），与 CSV／文本／统计无关；它的 ledger 是**按产物 sha256 建档的单个 JSON**（facts / refuted / observed / runs），目的是让核实过的事实跨上下文重置存活，**不是**追加式审计台账——我们仍要追加式 JSONL 加报告哈希，只借"只存已核实的值、区分 facts / refuted / observed"的思路。
+
+## 7. v0.1 最小路径与 v0.2 推迟
+
+### 7.1 v0.1（目标 3–4 个工作日，约 1600–1800 行）
+
+一条最小但完整的链路：产出 → 确定性检查 → 植入错误基准 → 报告模板，能跑通、有实测数字。
+
+| 内容 | 形态 | 预估 |
+|---|---|---|
+| `docs/PROTOCOL.md` 精简版（角色、流程、id 规则、证据指针定位规则、四档 verdict、建设性条文、与 AgentClaimGuard / reverify 的字段对照） | 文档 | ~200 行 |
+| `schemas/claims.schema.json` + `schemas/review_report.schema.json` | JSON Schema | ~150 行 |
+| `crosscheck verify`：6 个原语（文件存在与 sha256、CSV 单元格值、CSV 行列数、列均值带容差、文本数值一致、样本量 n 与样本表一致） | Python 标准库 | ~400 行 |
+| `crosscheck heuristic-baseline` 最小版：只做 2 类（因果措辞关键词、方向符号对比） | Python 标准库 | ~120 行 |
+| 合成组学示例生成脚本 + `docs/DATA.md`（A/B 组、`Taxon_01`、固定种子） | 脚本 + 文档 | ~150 行 |
+| `crosscheck bench` 最小版：植入 5 类错误（数值改动、样本量写错、方向写反、引用不存在的文件或列、无依据因果）+ 真值 + 打分器 | Python 标准库 | ~300 行 |
+| `prompts/`（审查者、产出者）+ `skills/crosscheck/SKILL.md` 精简版 | 文本 | ~150 行 |
+| 测试（verify + bench + heuristic-baseline） | Python | ~200 行 |
+| `README.md` 骨架（是什么、Built on / What we added、三分钟上手、基准表、限制） | 文档 | ~120 行 |
+
+台账在 v0.1 只写**格式规范**（写在 PROTOCOL 里），不实现命令。
+
+**风险与退路**：时间风险集中在 `verify` 的 6 个原语与"文本中的数值"定位规则。若 X2 超时，先砍 bench 的植入类型数（5 → 3），**不动 verify 的原语数量**——原语是协议的一部分，砍它会连带改 schema。
+
+### 7.2 推迟到 v0.2
+
+- `crosscheck ledger`（schema 校验 + 追加 JSONL，约 120 行）。
+- verify 的 `depends_on` / `INVALIDATED` 与 `observe` 模式。
+- bench 的另外 2 类植入错误：组名互换、单位不一致；heuristic-baseline 对应的组名与单位规则。
+- "导入外部审查结果"接口（v0.1 只在 schema 里预留字段）。
+- `AGENTS.md`（面向 Codex）。
+- GitHub Actions CI（v0.1 只保证测试能跑）。
+- 与 OmicsFlow 嵌套的说明。
+- README 完整中文版（v0.1 英文为主 + 中文摘要段）。
+
+### 7.3 与既有决定的冲突（按规则 10 报告，不自行取消）
+
+1. **台账**：你已批准新增 `crosscheck ledger`，但在规模控制下我把它放进 v0.2，v0.1 只有格式规范。**需要你裁定**：接受推迟，还是 v0.1 就做（+约 120 行，v0.1 变成约 1750–1950 行）。
+2. **heuristic-baseline**：你已决定"两条路都走、两个数字都进基准表"。我按增量原则保留了它，但 v0.1 只做 2 类规则（因果措辞、方向符号），另外 2 类（组名、单位）随 bench 的对应植入类型一起推到 v0.2。**需要你确认**这个缩减。
+3. **bench 错误类型**：HANDOFF 列了 7 类，v0.1 做 5 类，v0.2 补 2 类。
