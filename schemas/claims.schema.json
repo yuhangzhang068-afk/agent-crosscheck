@@ -55,32 +55,65 @@
         "note": {
           "type": "string",
           "description": "Free text. Never verified, rendered separately."
+        },
+        "depends_on": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^C[0-9]{3,}$" },
+          "description": "Ids this claim rests on. If one of them ends REFUTED, INVALID or INVALIDATED, this claim is INVALIDATED and keeps verdict_before_invalidation. A circular chain is INVALID."
+        },
+        "observe": {
+          "type": "boolean",
+          "description": "true: the claim states no expected value; the tool reports the actual one and the verdict is OBSERVED."
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "kind": { "const": "file_hash" } }, "required": ["kind"] },
-          "then": { "properties": { "params": { "$ref": "#/$defs/file_hash_params" } } }
+          "if": { "properties": { "kind": { "const": "file_hash" }, "observe": { "const": true } }, "required": ["kind", "observe"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/file_hash_observe_params" } } },
+          "else": {
+            "if": { "properties": { "kind": { "const": "file_hash" } }, "required": ["kind"] },
+            "then": { "properties": { "params": { "$ref": "#/$defs/file_hash_params" } } }
+          }
         },
         {
-          "if": { "properties": { "kind": { "const": "csv_cell" } }, "required": ["kind"] },
-          "then": { "properties": { "params": { "$ref": "#/$defs/csv_cell_params" } } }
+          "if": { "properties": { "kind": { "const": "csv_cell" }, "observe": { "const": true } }, "required": ["kind", "observe"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/csv_cell_observe_params" } } },
+          "else": {
+            "if": { "properties": { "kind": { "const": "csv_cell" } }, "required": ["kind"] },
+            "then": { "properties": { "params": { "$ref": "#/$defs/csv_cell_params" } } }
+          }
         },
         {
-          "if": { "properties": { "kind": { "const": "csv_shape" } }, "required": ["kind"] },
-          "then": { "properties": { "params": { "$ref": "#/$defs/csv_shape_params" } } }
+          "if": { "properties": { "kind": { "const": "csv_shape" }, "observe": { "const": true } }, "required": ["kind", "observe"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/csv_shape_observe_params" } } },
+          "else": {
+            "if": { "properties": { "kind": { "const": "csv_shape" } }, "required": ["kind"] },
+            "then": { "properties": { "params": { "$ref": "#/$defs/csv_shape_params" } } }
+          }
         },
         {
-          "if": { "properties": { "kind": { "const": "csv_column_mean" } }, "required": ["kind"] },
-          "then": { "properties": { "params": { "$ref": "#/$defs/csv_column_mean_params" } } }
+          "if": { "properties": { "kind": { "const": "csv_column_mean" }, "observe": { "const": true } }, "required": ["kind", "observe"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/csv_column_mean_observe_params" } } },
+          "else": {
+            "if": { "properties": { "kind": { "const": "csv_column_mean" } }, "required": ["kind"] },
+            "then": { "properties": { "params": { "$ref": "#/$defs/csv_column_mean_params" } } }
+          }
         },
         {
-          "if": { "properties": { "kind": { "const": "sample_n" } }, "required": ["kind"] },
-          "then": { "properties": { "params": { "$ref": "#/$defs/sample_n_params" } } }
+          "if": { "properties": { "kind": { "const": "sample_n" }, "observe": { "const": true } }, "required": ["kind", "observe"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/sample_n_observe_params" } } },
+          "else": {
+            "if": { "properties": { "kind": { "const": "sample_n" } }, "required": ["kind"] },
+            "then": { "properties": { "params": { "$ref": "#/$defs/sample_n_params" } } }
+          }
         },
         {
-          "if": { "properties": { "kind": { "const": "text_number" } }, "required": ["kind"] },
-          "then": { "properties": { "params": { "$ref": "#/$defs/text_number_params" } } }
+          "if": { "properties": { "kind": { "const": "text_number" }, "observe": { "const": true } }, "required": ["kind", "observe"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/text_number_observe_params" } } },
+          "else": {
+            "if": { "properties": { "kind": { "const": "text_number" } }, "required": ["kind"] },
+            "then": { "properties": { "params": { "$ref": "#/$defs/text_number_params" } } }
+          }
         }
       ]
     },
@@ -156,6 +189,61 @@
         "quote": { "type": "string", "minLength": 1, "description": "Exact substring of the file text." },
         "value": { "type": "number" },
         "tol": { "type": "number", "minimum": 0 }
+      }
+    },
+    "file_hash_observe_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file"],
+      "description": "observe: true variant. No expected value may be stated.",
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" }
+      }
+    },
+    "csv_cell_observe_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "where", "column"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "where": { "$ref": "#/$defs/where" },
+        "column": { "type": "string", "minLength": 1 }
+      }
+    },
+    "csv_shape_observe_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" }
+      }
+    },
+    "csv_column_mean_observe_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "column"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "column": { "type": "string", "minLength": 1 },
+        "where": { "$ref": "#/$defs/where" }
+      }
+    },
+    "sample_n_observe_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "where": { "$ref": "#/$defs/where" }
+      }
+    },
+    "text_number_observe_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "quote"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "quote": { "type": "string", "minLength": 1 }
       }
     }
   }

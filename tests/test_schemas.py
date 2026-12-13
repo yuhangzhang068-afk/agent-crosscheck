@@ -92,6 +92,56 @@ class TestClaimsSchema(unittest.TestCase):
         claim["params"]["expected"] = "ten"
         self.assertTrue(any("expected type integer" in e for e in self.errors(document)))
 
+    def observe_claim(self, kind, params):
+        """A minimal observe claim for one kind."""
+        return {
+            "schema": "crosscheck.claims/0.1",
+            "claims": [{
+                "id": "C020", "kind": kind, "type": "numeric", "text": "观察",
+                "locator": "report.md#L1", "observe": True, "params": params,
+            }],
+        }
+
+    def test_observe_claims_are_valid_without_an_expected_value(self):
+        cases = (
+            ("file_hash", {"file": "data/de.csv"}),
+            ("csv_cell", {"file": "data/de.csv", "where": {"feature": "Taxon_01"},
+                          "column": "log2FC"}),
+            ("csv_shape", {"file": "data/samples.csv"}),
+            ("csv_column_mean", {"file": "data/de.csv", "column": "log2FC"}),
+            ("sample_n", {"file": "data/samples.csv", "where": {"group": "A"}}),
+            ("text_number", {"file": "report.md", "quote": "共 20 例样本"}),
+        )
+        for kind, params in cases:
+            with self.subTest(kind=kind):
+                self.assertEqual(self.errors(self.observe_claim(kind, params)), [])
+
+    def test_observe_claim_that_states_an_expected_value_is_rejected(self):
+        for kind, params in (
+            ("csv_shape", {"file": "data/samples.csv", "rows": 20}),
+            ("sample_n", {"file": "data/samples.csv", "expected": 10}),
+        ):
+            with self.subTest(kind=kind):
+                errors = self.errors(self.observe_claim(kind, params))
+                self.assertTrue(any("unexpected property" in e for e in errors), errors)
+
+    def test_observe_must_be_a_boolean(self):
+        document = self.observe_claim("csv_shape", {"file": "data/samples.csv"})
+        document["claims"][0]["observe"] = "yes"
+        self.assertTrue(any("expected type boolean" in e for e in self.errors(document)))
+
+    def test_depends_on_is_declared(self):
+        document = copy.deepcopy(self.claims)
+        claim = next(c for c in document["claims"] if c["kind"] == "csv_column_mean")
+        claim["depends_on"] = ["C001"]
+        self.assertEqual(self.errors(document), [])
+
+    def test_depends_on_entries_must_look_like_claim_ids(self):
+        document = copy.deepcopy(self.claims)
+        claim = next(c for c in document["claims"] if c["kind"] == "csv_column_mean")
+        claim["depends_on"] = ["C001", "nope"]
+        self.assertTrue(any("does not match" in e for e in self.errors(document)))
+
 
 class TestReviewReportSchema(unittest.TestCase):
     def setUp(self):

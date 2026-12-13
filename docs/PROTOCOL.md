@@ -72,6 +72,43 @@ is `UNVERIFIABLE` (generic rule, so every primitive can produce all three outcom
 Every result is `{id, kind, verdict, evidence: {expected, actual, tol, ...}, detail}`, and a
 failure always carries both `expected` and `actual`.
 
+### 5.1 `observe: true`
+
+A claim may state no expected value. With `"observe": true` the primitive reports the
+actual one and the verdict is `OBSERVED`:
+
+```json
+{ "id": "C020", "kind": "csv_column_mean", "type": "numeric", "text": "…",
+  "locator": "report.md#L8", "observe": true,
+  "params": { "file": "data/abundance.csv", "column": "value", "where": {"feature": "Taxon_01"} } }
+```
+
+Rules:
+
+* `observe` must be a boolean; anything else is `INVALID`.
+* an observe claim must not state `expected`, `value`, `sha256`, `rows` or `cols`
+  (`schemas/claims.schema.json` enforces this per `kind`); stating one is `INVALID`.
+* the same six primitives are used with the expected value dropped; when the value cannot
+  be read (missing file, missing column, no row, several rows, non-numeric cell, quote not
+  found) the verdict is `UNVERIFIABLE`, never a guess.
+* `evidence.expected` is `null` and `evidence.actual` is what was read. An `OBSERVED`
+  result asserts nothing, so it does not change the exit code.
+
+### 5.2 `depends_on`
+
+A claim may name the claims it rests on: `"depends_on": ["C001"]`.
+
+* `depends_on` must be a non-empty list of claim ids present in the same pack; otherwise
+  the claim is `INVALID` (so is naming an id used by two claims).
+* a chain that can return to its own claim is a circular dependency: every claim on it is
+  `INVALID`, with `detail` of the form `circular depends_on: C001 -> C002 -> C001`.
+* if any dependency ends `REFUTED`, `INVALID` or `INVALIDATED`, the dependent claim is
+  `INVALIDATED`. Invalidation is transitive and is applied until nothing changes.
+* an `INVALIDATED` result keeps `verdict_before_invalidation`, the verdict its own check
+  produced, so the report still says what was actually measured.
+* a dependency that is merely `UNVERIFIABLE` invalidates nothing: the dependent claim is
+  judged on its own evidence.
+
 ## 6. Verdicts
 
 | Verdict | Meaning |
@@ -79,7 +116,9 @@ failure always carries both `expected` and `actual`.
 | `VERIFIED` | the value was read and agrees |
 | `REFUTED` | the value was read and disagrees, or the referenced file, row or column does not exist |
 | `UNVERIFIABLE` | the primitive could not get a value: quote not found, several rows match, empty set |
-| `INVALID` | the claim itself is malformed: unknown `kind`, bad path, wrong field type |
+| `INVALID` | the claim itself is malformed: unknown `kind`, bad path, wrong field type, bad `depends_on`, circular dependency |
+| `INVALIDATED` | not judged on its own: a claim it depends on was `REFUTED`, `INVALID` or `INVALIDATED` |
+| `OBSERVED` | `observe: true`: the claim states no expected value and the actual one is reported |
 
 **The constructive rule.** A checker that cannot tell writes `UNVERIFIABLE`. It does not
 pick the likelier answer, and a claim that was never checked is not counted as verified.
@@ -101,7 +140,7 @@ attest uses `unsupported` where crosscheck uses `refuted`; the meaning is the sa
 
 | Command | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
-| `verify` | all `VERIFIED` | any `REFUTED` or `INVALID` | only `UNVERIFIABLE` | pack-level error (missing `claims.json`, unreadable file) |
+| `verify` | all `VERIFIED` (or `OBSERVED`) | any `REFUTED`, `INVALID` or `INVALIDATED` | only `UNVERIFIABLE` | pack-level error (missing `claims.json`, unreadable file) |
 | `heuristic-baseline` | no findings | any `error` | only `warn` | — |
 | `bench` | finished | — | — | — |
 | `ledger append` | line written | report invalid, nothing written | — | unreadable report, pack or manifest |
@@ -153,7 +192,7 @@ Formats were borrowed; no code was vendored and the runtime has zero dependencie
 
 | Source | Borrowed | Our field |
 |---|---|---|
-| reverify (MIT) | fixed `kind` + `params` primitives; result record; verdict constants; `receipt`; false-VERIFIED + Wilson reporting | `kind`, `params`, `evidence`, `receipt`, bench's `false_VERIFIED` column |
+| reverify (MIT) | fixed `kind` + `params` primitives; result record; verdict constants; `receipt`; false-VERIFIED + Wilson reporting; a claim may depend on other claims and may ask for a value instead of asserting one | `kind`, `params`, `evidence`, `receipt`, bench's `false_VERIFIED` column, `depends_on`, `observe` |
 | AgentClaimGuard (Apache-2.0) | stable `id`, `type` as policy key, `confidence` 0–1, free-form `metadata`, reference-style evidence binding, `required` / `found` pair | `id`, `type`, `confidence`, `note`, `locator`, `evidence.expected` / `evidence.actual` |
 | attest (Apache-2.0) | "a missing verdict is never a pass"; claim coverage reported separately from the score | `UNVERIFIABLE`, and the two separate columns in the benchmark |
 | codex-plugin-cc (Apache-2.0) | strict schema style (`additionalProperties: false`, everything `required`), severity ladder, `confidence` 0–1, structured findings | `schemas/*.json`, `findings[].severity`, `findings[].confidence` |

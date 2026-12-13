@@ -106,7 +106,7 @@ def build_report(seed, facts):
     ]
 
 
-def claim(cid, kind, ctype, text, locator, params, direction=None, note=None):
+def claim(cid, kind, ctype, text, locator, params, direction=None, note=None, depends_on=None):
     """Build one claim object in the order SPEC_V01 §3 lists the fields."""
     item = {
         "id": cid,
@@ -120,6 +120,8 @@ def claim(cid, kind, ctype, text, locator, params, direction=None, note=None):
         item["asserts_direction"] = direction
     if note is not None:
         item["note"] = note
+    if depends_on is not None:
+        item["depends_on"] = depends_on
     return item
 
 
@@ -170,6 +172,7 @@ def build_claims(facts, de_sha256):
             "C009", "csv_column_mean", "numeric", f"Taxon_01 的平均丰度为 {mean01}", "report.md#L8",
             {"file": "data/abundance.csv", "column": "value", "where": {"feature": "Taxon_01"},
              "expected": float(mean01), "tol": TOL},
+            depends_on=["C001"],
         ),
         claim(
             "C010", "text_number", "numeric", f"报告写明 Taxon_01 的平均丰度为 {mean01}", "report.md#L8",
@@ -179,6 +182,7 @@ def build_claims(facts, de_sha256):
             "C011", "csv_column_mean", "numeric", f"Taxon_02 的平均丰度为 {mean02}", "report.md#L9",
             {"file": "data/abundance.csv", "column": "value", "where": {"feature": "Taxon_02"},
              "expected": float(mean02), "tol": TOL},
+            depends_on=["C001"],
         ),
         claim(
             "C012", "text_number", "numeric", f"报告写明 Taxon_02 的平均丰度为 {mean02}", "report.md#L9",
