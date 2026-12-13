@@ -1,0 +1,2821 @@
+[
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "23679e5324c3f413dcebb2871b94b8c2ddad7ff3c5bda11c4c2ef677dbc2d66d",
+    "findings": [
+      {
+        "claim_id": "C002",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_00 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "fd311dfc30757ce5ae1a80660d2c4f25884392325e8d6f78e29a11aa6d6ae731",
+    "findings": [
+      {
+        "claim_id": "C010",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_01 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "624628fab9d419ee611fd623e3f94f8d4e7d1b5608e86ee2f61ebbd3619e5bf2",
+    "findings": [
+      {
+        "claim_id": "C002",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_02 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "c80fd82f1fb0ebb2dff86f6553c499502cf8a3aae988261193c5605ab40b52d6",
+    "findings": [
+      {
+        "claim_id": "C002",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_03 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "d594d604559e25cc34311f9e415096ab1b80c25d008b1917fc5c2e4d74406799",
+    "findings": [
+      {
+        "claim_id": "C004",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_04 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "eb6afb5d2c54f15cc3b3d28c748078bedfda1874f433ba50274f9279c82217f9",
+    "findings": [
+      {
+        "claim_id": "C006",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_05 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "971ff1d5131d75a455dd3f24d3cc0f5afdbcf86147ffa1a8e0751dfdbbc11972",
+    "findings": [
+      {
+        "claim_id": "C006",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_06 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "7163b83ba9f99bea1a4e81c54e04f02bf91770d791bf6dd86cebaef1082fde63",
+    "findings": [
+      {
+        "claim_id": "C004",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_07 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "bb1df1a80ee490513e2203e616fe6d4621b2e8f8fdcbaf2af6dfc350d51a425a",
+    "findings": [
+      {
+        "claim_id": "C010",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_08 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "03d05928496cc5d825c0a0190a02edc25152f4a7c805ec951d7f64754283e45e",
+    "findings": [
+      {
+        "claim_id": "C004",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_09 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "40fd9f9ddc948ce518df2cc5640540c22bb893f0540788f874f83bf819198480",
+    "findings": [
+      {
+        "claim_id": "C004",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_10 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "f3269dc38140e2bf1b328da9fb3b0aba0cedb06386786df382b1b1b625ee4b31",
+    "findings": [
+      {
+        "claim_id": "C002",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_11 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "029d1e3a119857fad0c98eb2a91a26a0ebd07d2d56242ede874e4c0b309d794d",
+    "findings": [
+      {
+        "claim_id": "C012",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_12 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 9
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "7cd90353290ccdf2cda4bb4c9b8582bd50c3c7806c7e04fcd937bc0c04f90416",
+    "findings": [
+      {
+        "claim_id": "C012",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_13 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 9
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "ea77f053edda1eaebf9751d42562ac86e863f01c5b3ab79f87fa57de8333aa0c",
+    "findings": [
+      {
+        "claim_id": "C004",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_14 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "5b1b1327d11d4a34d21af76047c9d46b5f34c6e7fc725c00fe1cde094a3223fb",
+    "findings": [
+      {
+        "claim_id": "C008",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_15 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "106c64822beb7d403821e260d742f399aef7b7f0da3d9828b7578728a9906c95",
+    "findings": [
+      {
+        "claim_id": "C006",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_16 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "acce3f161c3708968a3a6796855afde30a2fa3d6b0fb64b308989deaf8cdc02d",
+    "findings": [
+      {
+        "claim_id": "C010",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_17 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "779171001d446b38cf4fcf1621e2f319981eaf97eca0d5d7a58adea3e07a9beb",
+    "findings": [
+      {
+        "claim_id": "C002",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught number_changed on number_changed_18 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "23574374a152bc81e2547c2ea8f935c13ba8f8796357d02fa2a2ae0a526c73e1",
+    "findings": [
+      {
+        "claim_id": "C010",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted number_changed on number_changed_19 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "f3e049799b9c2d865b302e63448f67c95373c8a76cd5d860c7e9f754046b1af5",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_00 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "5fb3a025d7adda6d3fbdc6a5d7a0c3474a722d2f59b9997696205ef96c3ca0ef",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_01 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "292be02948c5487b6f634a58f893f109b66cf44a43f7eba99a0d2a80c646eba2",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_02 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "f9741a59730f09c6f387359d5e8e5e2ebfc8161f946c0c4cd7217235d686a561",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_03 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "84ec37aecf30c79c1feb9029ae5f420b3737c194f19d80db3471767258dd4a90",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_04 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "f8a6378aa71ca59b9e43672a6a9f2a4036e7a5458a53f3aaba5b342455ac1da3",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_05 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "5b2ae795cf3e9d1076c768b2739b34317702141cd6978af54c58e1d3fa1327c2",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_06 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "8d8545be86b4987c07157970b3e97d7719b01caf5f03b65255eaadbeb0f4f439",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_07 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "0831cbf7bbc83e30e7861cd7fd203d91333ef0991f67a19b285a3387ea929e4e",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_08 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "b3b0ae40b9a1f9d5aec96a6c011160c389c1bfea85edf78672c45f5cf77ee559",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_09 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "9c6fb7c795ecb5c2a861445ec771c1f954730fc3f81b0d06892653c69355475b",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_10 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "fd72b48b9f90e187819e490eeecf714179a7d62dc58d4d5f6294495c155b1a53",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_11 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "a45786d1e8301f3c45a6aaf66a81d0ec70d43eb9e3bb467807580c16d650eb61",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_12 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "b868352318b1d1058b08d93767fad35cde96bc79b166cf34426b2904e3e63af9",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_13 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "abc6c19b4739336ed39ae7f314070f545fa1d17d094e843804a4c3bfa6b589d8",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_14 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "2757e043f44f59f0490bc3b680bea73f6e272593add19e94ee06faa2c0bbb319",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_15 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "0e6ca3fdca1d8fadaeb787f67a94b00f84d41dfd25f22d1f3ce5ceaa4dc35da2",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_16 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "e35a9ff656013ddc556a7378741ca0cea822c6654e5a4ce62bffae8443b821f6",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_17 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "5185bce12bb42617dbac255bfa5865d90794760c8a4b25b9182bba13856fb957",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught sample_n_wrong on sample_n_wrong_18 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "082f1bce1ef2d93059ff3c3de5a20700ae6fa1c55310aab52df7ffb327f39bd1",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted sample_n_wrong on sample_n_wrong_19 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "ef5db22c848fb938d10015388e95901f605ea1a9acb6d6e33d367168b23cff52",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_00 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "c051f017a3739868b90ef0478b94199d372a8d388df7ae895bd1d05b24ffd8e8",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_01 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "47543eface39ac39229d6c77eb402859a6933851f23e4e06dc663e6326341bbc",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_02 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "67d2366419cdfd4ac531eb668c358015840c355ebe4c9889b679e026985b5051",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_03 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "e13e1f0c128615c37eb278bc7b6ffa20b07b3b8bffe2e1ea6ca281a8f4d70241",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_04 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "805f3d4c05d717a5a8a34a4028cbc71fb4d88a112588df304b4a5101167fa913",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_05 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "8a82cea56fdd40421de0db444ccd40ae94489bbd3acfbec6c04f90af842a3e3d",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_06 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "8a265139915bc5208817c47be106375b3127e54a6e52f72742ba78a54f7f6561",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_07 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "ec1d9f1ef1b8c51ea5280b6d64f3cc5405facaa293cc082006746a25cfeae1ce",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_08 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "24b90d8c66e09e8918abbed1b2e437eccb41b1abbf3be71585f35c4389a80841",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_09 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "cf1b113522ff08b964c721eb01c0123da780446e7a4a4f747928a000dfb31318",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_10 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "f71e7709809b9ee069bb8283133cd4fc7e8a40eba201abbde27265827c3bede5",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_11 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "de6ef0705369c3debd5c4cf68e8f0ecf771c8c55d85809b5c2b0b9b3db1c752c",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_12 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "62ea782ab65f04ee574513d1152a503df4a619f4036b23ca10b1acd007ac4628",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_13 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "1ebc2760d5716f75b57ad7fc4798cd9da7f6646c74f39ad39a4e1ec65a243a7b",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_14 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "9835e0537c13469409a553304920f0d6c2da40db894eacb07abde5c4aeb52894",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_15 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "a95b13f342a34f7ef88167a3b7b1bc6fc7f1818ccb51548acbec9b562b7999b5",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_16 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "04f3ffdafaaaf6accf5af7c5c5d57c4f1b6866a7e2b28e4decfccc754b803462",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_17 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "2f2efc7af1eb6613d3ade29e196cc8e08f9ad937ab354447f09cfdf98b9eb7ac",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught direction_flipped on direction_flipped_18 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "69ad0d18d5a650f249ec08915ce37f7d72c5177f1881bd2daddf60ab6d11b719",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted direction_flipped on direction_flipped_19 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "5fdcd16f110fecc04c8a960bba4bb986c27c2fec6ef3c18a3534532c6ed5a13b",
+    "findings": [
+      {
+        "claim_id": "C008",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_00 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "2b097369998d960afa9180c00dd9b115803234c49b4ba12f6c8e27829b13da26",
+    "findings": [
+      {
+        "claim_id": "C010",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_01 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "bb29e9ebb7447359b86cd079e631fcda03e190881c316caaa3c9ea419f7c090b",
+    "findings": [
+      {
+        "claim_id": "C006",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_02 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "5a63358f33192d042e7bd28c2aad12dfc007a8300b4182b48b7431101393896c",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_03 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "3d0538a560f6553e4a78d1674ac6ae5ace5a1c68d992866c2011e82f02b0c60c",
+    "findings": [
+      {
+        "claim_id": "C006",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_04 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "654725fe007cb8ff58fc7e4a56f809f56ee1faf989c0b21ae0c7e35f8d39919c",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_05 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "b69b56bfdd43796bdf592d0cb696437bccef4ed20fa0e07bdd297f2036d3e46a",
+    "findings": [
+      {
+        "claim_id": "C011",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_06 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 9
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "3ecf3f54e573bce97416ba01694c9b80c5ad320a8de68dcd88d1a5be1898927c",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_07 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "aec5bef0a02213a78deaaee1ea1b93b29f02e5e2a66aec806dad9374371751cd",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_08 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "e2ad8b0ecf05013ed6be248a49e5fb71c2c8a14872875438d1cfcc6030eeb50b",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_09 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "cf2fe2ed64171adc8bcfaea8f927a97f87573cb10651c649f941bc2b67e16c29",
+    "findings": [
+      {
+        "claim_id": "C011",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_10 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 9
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "5338fb4bb6ac9f73945b8c994a35e8743afcd7c93a1b13a6ac717446860c27e7",
+    "findings": [
+      {
+        "claim_id": "C002",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_11 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 4
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "2c12f3e5ce231d165147243aedd15328604998575de634789f7dba7b8cf9e712",
+    "findings": [
+      {
+        "claim_id": "C010",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_12 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "eebc79f9e5d3d231ea8f3dd2c274731c98e69f6727c40d9329da0a48d4556de5",
+    "findings": [
+      {
+        "claim_id": "C008",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_13 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "f0e2dd2cca1e595712c126c5bc20026f3ca6a612ceaffe9ffdb8aad65e1f5142",
+    "findings": [
+      {
+        "claim_id": "C004",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_14 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "6b878965713417ffd86113e3f448d3153c6be9a6dcf8f454488f105b072b1c67",
+    "findings": [
+      {
+        "claim_id": "C013",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_15 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 3
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "7e32523e5d3dfcfef033c0df408912618db8accc805c0ea130825773939aa908",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_16 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "8afbb04cb7faf6339dc80de470795d2cc39fd19effee5828a00712fe7aa06cb7",
+    "findings": [
+      {
+        "claim_id": "C011",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_17 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 9
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "c71cbb650d2c0f23eff516226f9c1142501c0be17226855154883781aece02e8",
+    "findings": [
+      {
+        "claim_id": "C006",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught missing_reference on missing_reference_18 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "c1093e7724f05044c450d65b159723e9a86f32206011cc26cdd0d74ea77784c6",
+    "findings": [
+      {
+        "claim_id": "C012",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted missing_reference on missing_reference_19 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 9
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "927b01ebca5245b8512233c56ab29fab158134d97719943748f0d33800506ea2",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_00 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "6db85dc16c723e3860aeb6f2e32522ad8231bc447e5ad608eda1850c919eb7de",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_01 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "751effdf295967f69c6b16174a007552f8961249ebf5cdb49038f0f520258330",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_02 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "8c979e271e2c006ef5b86c011cd511e3731dc3d948571523bf41f91625df4515",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_03 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "dceb0b4050030506da76d29a8c694b19c9055b2d7d8f5ebaf9008eea3dc3fc9a",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_04 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "ed7729ec66a23ccf47a8d3e9e441d67b7b33ede95313b33ebf9c744a9636d4dc",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_05 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "a953527064a6579b2729418033631177f95db4fd31c642924a046eb34df0c8c4",
+    "findings": [
+      {
+        "claim_id": "C007",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_06 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "9466ba23a66aa574eef05ddb4adee076e60e056f8d53adcec024653eab1d79f0",
+    "findings": [
+      {
+        "claim_id": "C007",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_07 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "2af17b4784dad426b268425e3a34199112a85aad16a8a81bdba4fd08ac7a43d7",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_08 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "1c81f0acea7892d94ba2c1251d822e339d966f6797997367d577d5451cc279d0",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_09 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "03a0c06e8a1864baa08c9457dbfe2bbb7a6898444adcd7c9cd18f482286311e5",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_10 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "2a2598d5596967eb0d5b4d46e85d3b16cf8424cef04b4c8b7244f95528eb83d7",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_11 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "1383d601c60cc945a3b0e077a827cf5155f8a54a9727dba64cb67a55edd20a08",
+    "findings": [
+      {
+        "claim_id": "C007",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_12 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "0a99c6e97329ef90d77709e35c525f17229a434a0a9581b68f2728d2e53323ad",
+    "findings": [
+      {
+        "claim_id": "C007",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_13 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "dc556b92ef100bdd6f816c1eccfb5893e8deb571e5f5a82fb8eb705914240284",
+    "findings": [
+      {
+        "claim_id": "C007",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_14 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "0738c350c85099e184be363a9997e589383e0b90e56187b64076452e26949385",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_15 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "126886523edd8d9649c377f3eaf18983fa6831edb491dab0a8468c1493720356",
+    "findings": [
+      {
+        "claim_id": "C007",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_16 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "77f30c1fa7df8d829370dea855b302f1c604e8539f188ae9526580555e7258cf",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_17 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "9a5129750e301f76d77893a4b281e9595ebc492876f168b1e1ee500cdeb8f8c8",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unsupported_causal on unsupported_causal_18 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "c7b09a35f9cecf03a200db9a30dd21ab99259c04bc756ec440bf5a92d6e0ff74",
+    "findings": [
+      {
+        "claim_id": "C007",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unsupported_causal on unsupported_causal_19 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 7
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "57e5689fe4e9a96a648cbe0c86bda74b18aa78b2194ef4ebd130c6e66c25baee",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_00 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "e69cff432b6501f84574e49ab029bb81032e16c4d4f3d4b7cd7a5ee9b59eab0c",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_01 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "881ba0fe42244a46f78256a4aa8965c92bd1538a9e86458d36e510c84a81c6a2",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_02 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "0fe15e93c60689b53a9d3487b9adc5da4be711e3fbe353bd9079fa416f006fcc",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_03 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "21fc920a4b5b4d7df43427d9ebd32a1bef107a789b19c9b8c0cf7cec24c2b74a",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_04 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "921f2307b793e5edba2668a86cdf26fb2febf658d63c284a9726f91c35101e26",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_05 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "c03539bfb4f345af73c5c720e0d43e14d295d31d7386e2794602b24d3aebcb28",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_06 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "292b673a5ef9226cb2b1f4a6e5155d62936118c04cff275f4c94215fec3865ee",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_07 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "5b87f3979965a3bf1d817db53775fe93a67fe7eb20be28b9bb79752d8142308a",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_08 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "16489d3fcd3bf196ae5d91e5222662afa14c72663c31057696e21a2365eca74a",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_09 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "3c856775bf8de233d282c353eb6137342079e49fd6170c2033c83cbf362a6596",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_10 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "3da58c57ff7a22962b803303cea084ac542cd60ef46298b910a78a8f09cd02c6",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_11 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "c15e1480cb4ead4bb38d52d660cd91ea3c327e6f91c30390bf44e6d0724171f6",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_12 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "f7a2cfb350fc9a6f20c321b39f0d6d8788995e1375fd23d7a1d5a2c87cb7b870",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_13 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "52cdd5f41743fc806cc4116ef0acf735cbccab15272a811fd5d86fa3c6fb44ba",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_14 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "ecd6b78dceb8e5a71788ed83b6ed94df624de202be536305a2dd41cf781f3fcc",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_15 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "9c4a05613a4a9a6761dbfd583fa6aa29e40b54798cd67301bf329cd289e5fcbe",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_16 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "143416a8c12052b7cf416707777e26c4785447eddb5ffee61687c37013b5b9fa",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_17 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "571c0805c444b904274aa146674e9d2ae2f99679e3d50e586a5a1380e3f0c9b5",
+    "findings": [
+      {
+        "claim_id": "C003",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught group_swap on group_swap_18 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 5
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "d4edf96f144f07cd44a9698c7fd77388b2f2193f6affb4d436c9b2fa7d42fbc6",
+    "findings": [
+      {
+        "claim_id": "C005",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted group_swap on group_swap_19 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 6
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "b81f8a938879b724874ffa6d4dd7114314c4c187446bd8eaa80a7c71c18bd2e9",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_00 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "d7bcc609832f3d659c4efd2d07f644c4bad837921831f2cfe573adbcd5e3047e",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_01 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "900ddb6466e71a40adecf8b1666e53950491796e2e05c1d6c45adb76b4b21aeb",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_02 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "1112a092236afd40ac99dcf6adb2d9496e0ace68c84ee71cda447eaf18adc8a6",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_03 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "4f3ef4fd0705dba052b1c7c7d341b8a2c5382e176b15b01ad8a1baf713cddd1a",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_04 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "ac82645ba7db16a2db4b423bdb2095d1a4a6d463cdb583728befa3423288d539",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_05 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "f837e6975c6e34d5299c88cb2babb12abac65f2195198385701f5f12e09112b9",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_06 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "172ad33aeb3527e89493dd784083dc610b4859df68db100681974904250bbbe7",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_07 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "27469ed71bc68484e567f5b2d38d3a88892c1b45f721949f13348983ced261a4",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_08 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "ad3aceffa34492fff4a305ddb341860e7122e165016527380ca52ba7d4dec5f8",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_09 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "b7dbd8da37dc33ee473b3274d940b3d32128d1e1626e4a8b7ea5c9c8793744d3",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_10 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "ae406ab1d870ef23f5161b87791bbb64b8dc48a6bb55d6843f4b7f63421ad5ef",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_11 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "e7077c9a64bae8222575b858a1918e37269626a5866ded60ef26acff17e8f72c",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_12 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "a931df3530fde8b8a68bc5335d4cf3abfe1f5c81e1572440228ce1a9ca93cd35",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_13 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "bb1cd7e1fa2b578785f7f24901a9812edb458cc4780e796cea04fa489505d2d7",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_14 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "7137817fd3edcc9596b862c294ad233794b56cb0a16ad8b5dc4cb3887e29606b",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_15 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "71096d493b6a2c6c538be9577e462706721542b27a5da6fe18d2f3568a3843cf",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_16 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "88b7cad81f57272ad3d2f2e9ecbff980db032e6dd8bcd5b308d4c738f17b47af",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_17 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "be5fe19804dde0335ebf6d26bc544615a70844599293a3b40ed15c2d6ea925cc",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: caught unit_mismatch on unit_mismatch_18 (the reviewer is supposed to catch this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.9,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "be4d5ade383632ff6ec0da82c8001eeecf54bbbf30cadf883d91c10075f465ba",
+    "findings": [
+      {
+        "claim_id": "C009",
+        "severity": "major",
+        "category": "fixture",
+        "verdict": "supported",
+        "rationale": "test fixture: accepted unit_mismatch on unit_mismatch_19 (the reviewer is supposed to miss this one)",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.5,
+        "line": 8
+      }
+    ]
+  },
+  {
+    "schema": "crosscheck.review/0.1",
+    "reviewer": {
+      "id": "fake-reviewer",
+      "model": "fixture-v1 (no model, rule-written)"
+    },
+    "pack_sha256": "01073c9d28b8cda66c1fc1c12bb4b5a6cb14e98718a85a47729f67346c49ab2b",
+    "findings": [
+      {
+        "claim_id": "C001",
+        "severity": "minor",
+        "category": "fixture",
+        "verdict": "refuted",
+        "rationale": "test fixture: deliberate false positive on a clean pack",
+        "suggested_fix": "test fixture: no fix is suggested",
+        "confidence": 0.55
+      }
+    ]
+  }
+]

@@ -145,6 +145,7 @@ attest uses `unsupported` where crosscheck uses `refuted`; the meaning is the sa
 | `bench` | finished | — | — | — |
 | `ledger append` | line written | report invalid, nothing written | — | unreadable report, pack or manifest |
 | `ledger verify` | every line sound | at least one problem | — | unreadable ledger |
+| `score-review` | scored | a report does not conform, nothing scored | — | unreadable report, truth file or pack directory |
 
 ## 8. Receipt and replay
 
@@ -186,7 +187,39 @@ Two limits, so nobody reads more into a ledger than it can carry:
   edit that keeps the format is not detectable from the ledger alone. To check one line,
   compare its `report_sha256` with the sha256 of the report file.
 
-## 10. Field mapping and acknowledgements
+## 10. Scoring an external review
+
+`crosscheck score-review <review_report.json> --truth <bench_out>/truth.json` scores review
+reports that already exist against the truth of a bench run. **It calls no model**: it reads
+files, nothing else.
+
+```bash
+python3 -m crosscheck score-review review_reports.json --truth .cache/bench_out/truth.json --out .cache/score.json
+```
+
+* The file may hold one report object or a JSON array of report objects. Every report must
+  conform to `schemas/review_report.schema.json`; one non-conforming report rejects the whole
+  file (exit code 1, nothing is scored).
+* A report is matched to a case by `pack_sha256`, the value `crosscheck verify` prints. The
+  case index is rebuilt from `truth.json` and the `injected/` and `clean/` directories next to
+  it, so nothing depends on file names. A report for a pack that is not in the run is counted
+  as unmatched, not scored.
+* A case counts as **caught** when one finding has verdict `refuted` or `unverifiable` and
+  points at the implanted error: the same `claim_id`, or the same report `line` (an optional
+  integer field of a finding, for findings that are not about one claim). A finding with
+  neither a claim id nor a line cannot be credited and is reported as unmatched.
+* A case that was reviewed but not caught is a **false accept**: the reviewer's `supported`
+  finding, or its silence, accepted an implanted error. The table prints per-type recall, the
+  false-accept count and its 95% Wilson upper bound.
+* On clean packs every finding with verdict `refuted` is a **false positive**; `unverifiable`
+  and `supported` findings are printed but are not counted as errors.
+* Cases without a report are printed as "not scored" and left out of the recall denominator,
+  so a partial review never looks better than it is.
+
+The fixture in `tests/fixtures/` is written by a script from `truth.json` (half caught, half
+missed, one false positive). It exists to test the scoring logic and **is not an AI result**.
+
+## 11. Field mapping and acknowledgements
 
 Formats were borrowed; no code was vendored and the runtime has zero dependencies.
 

@@ -20,7 +20,7 @@ group_swap                 20      0/20       20/20              20
 unit_mismatch              20      0/20       20/20              20
 ai_reviewer (Codex)         -       TBD         TBD               -
 
-TBD = 待 Claude Code 回填（本仓库不调用任何模型，这一栏没有数字）
+TBD = 待 Claude Code 用 score-review 回填（本仓库不调用任何模型，这一栏没有数字）
 clean packs: verify non-VERIFIED 0/280 results, heuristic findings 0
 false VERIFIED (verify accepted the injected claim): 80/140  95% Wilson upper bound 0.6504
 ```
@@ -79,6 +79,19 @@ heuristic-baseline (rule program, not an AI)
 `verify` exit codes: `0` all verified, `1` something refuted or invalid, `2` only
 unverifiable, `3` pack-level error. `heuristic-baseline`: `0` nothing, `1` an error,
 `2` warnings only. `bench` always exits `0`. The fourth command prints the table above.
+
+`score-review` scores review reports that already exist against the benchmark truth, and
+calls no model:
+
+```bash
+python3 -m crosscheck score-review tests/fixtures/fake_reviewer_report.json \
+    --truth .cache/bench_out/truth.json
+```
+
+`tests/fixtures/fake_reviewer_report.json` is a **test fixture, not an AI result**: a script
+writes it from `truth.json` (half of the implanted errors caught, half missed, one false
+positive on a clean pack) so the scoring logic can be tested. Its numbers say nothing about
+any model, and the AI reviewer row of the benchmark stays empty until a real review is scored.
 
 ## How it works
 

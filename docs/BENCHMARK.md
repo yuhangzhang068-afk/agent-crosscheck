@@ -30,7 +30,7 @@ group_swap                 20      0/20       20/20              20
 unit_mismatch              20      0/20       20/20              20
 ai_reviewer (Codex)         -       TBD         TBD               -
 
-TBD = 待 Claude Code 回填（本仓库不调用任何模型，这一栏没有数字）
+TBD = 待 Claude Code 用 score-review 回填（本仓库不调用任何模型，这一栏没有数字）
 clean packs: verify non-VERIFIED 0/280 results, heuristic findings 0
 false VERIFIED (verify accepted the injected claim): 80/140  95% Wilson upper bound 0.6504
 ```

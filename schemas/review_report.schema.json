@@ -37,6 +37,11 @@
           "type": ["string", "null"],
           "description": "Claim id from claims.json, or null when the finding is about something no claim covers."
         },
+        "line": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional 1-based line of report.md the finding is about. Use it when the finding is not tied to one claim; 'crosscheck score-review' credits a catch by claim id or by line."
+        },
         "severity": { "enum": ["critical", "major", "minor", "info"] },
         "category": {
           "type": "string",

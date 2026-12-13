@@ -19,9 +19,9 @@ class TestCliHelp(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
-    def test_help_lists_three_subcommands(self):
+    def test_help_lists_every_subcommand(self):
         out = self.run_help()
-        for command in ("verify", "heuristic-baseline", "bench", "ledger"):
+        for command in ("verify", "heuristic-baseline", "bench", "ledger", "score-review"):
             self.assertIn(command, out)
 
     def test_unknown_command_is_rejected(self):

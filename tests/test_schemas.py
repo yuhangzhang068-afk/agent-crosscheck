@@ -207,6 +207,13 @@ class TestReviewReportSchema(unittest.TestCase):
         document["reviewer"] = {"id": "codex"}
         self.assertTrue(any("missing required property 'model'" in e for e in self.errors(document)))
 
+    def test_finding_line_is_optional_and_must_be_a_positive_integer(self):
+        document = copy.deepcopy(self.report)
+        document["findings"][0]["line"] = 4
+        self.assertEqual(self.errors(document), [])
+        document["findings"][0]["line"] = 0
+        self.assertTrue(any("minimum" in e or "0" in e for e in self.errors(document)))
+
     def test_ledger_entry_format_is_declared(self):
         entry = {
             "ts": "2026-12-13T08:00:00Z",

@@ -1,8 +1,9 @@
-"""Command-line interface: ``verify``, ``heuristic-baseline``, ``bench`` and ``ledger``.
+"""Command-line interface: ``verify``, ``heuristic-baseline``, ``bench``,
+``ledger`` and ``score-review``.
 
 Each sub-command is a thin argument parser; the work lives in the module that
 the handler imports (``verify.py``, ``heuristic.py``, ``bench.py``,
-``ledger.py``).
+``ledger.py``, ``score_review.py``).
 """
 
 import argparse
@@ -11,7 +12,7 @@ import sys
 
 from . import __version__
 
-COMMANDS = ("verify", "heuristic-baseline", "bench", "ledger")
+COMMANDS = ("verify", "heuristic-baseline", "bench", "ledger", "score-review")
 
 
 def build_parser():
@@ -56,6 +57,14 @@ def build_parser():
     ledger_append.add_argument("--ledger", required=True, help="ledger file (JSONL, appended)")
     ledger_verify = ledger_sub.add_parser("verify", help="check every line of a ledger file")
     ledger_verify.add_argument("ledger", help="ledger file (JSONL)")
+
+    score = sub.add_parser(
+        "score-review",
+        help="score existing review reports against the benchmark truth (calls no model)",
+    )
+    score.add_argument("report", help="review report JSON, or a JSON array of reports")
+    score.add_argument("--truth", required=True, help="truth.json written by 'crosscheck bench'")
+    score.add_argument("--out", help="write the JSON score report to this file")
 
     return parser
 
@@ -147,8 +156,28 @@ def run_ledger(args):
     return 0
 
 
+def run_score_review(args):
+    """``crosscheck score-review``: score review reports against the bench truth."""
+    from .score_review import ScoreError, format_table, score_review
+
+    try:
+        report, errors = score_review(args.report, args.truth)
+    except ScoreError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
+    if errors:
+        for error in errors:
+            print(f"invalid: {error}", file=sys.stderr)
+        print("invalid: nothing was scored", file=sys.stderr)
+        return 1
+    print(format_table(report))
+    if args.out:
+        write_report(args.out, report)
+    return 0
+
+
 HANDLERS = {"verify": run_verify, "heuristic-baseline": run_heuristic_baseline,
-            "bench": run_bench, "ledger": run_ledger}
+            "bench": run_bench, "ledger": run_ledger, "score-review": run_score_review}
 
 
 def main(argv=None):

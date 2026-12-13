@@ -156,7 +156,7 @@ class TestScoring(BenchTestCase):
         self.assertAlmostEqual(fv["wilson_upper_95"], wilson_upper(16, 28), places=9)
 
     def test_ai_reviewer_column_is_not_a_number(self):
-        self.assertIn("待 Claude Code 回填", self.report["ai_reviewer"])
+        self.assertIn("待 Claude Code 用 score-review 回填", self.report["ai_reviewer"])
         self.assertIn("TBD", format_table(self.report))
 
 

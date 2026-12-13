@@ -27,7 +27,7 @@ ERROR_TYPES = (
     "group_swap",
     "unit_mismatch",
 )
-AI_REVIEWER = "待 Claude Code 回填"
+AI_REVIEWER = "待 Claude Code 用 score-review 回填"
 NUMBER_RE = re.compile(r"[-+]?\d[\d,]*\.?\d*")
 ROOT = Path(__file__).resolve().parents[1]
 # Two units that do not belong to the same quantity, written on two lines of one metric.
