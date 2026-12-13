@@ -6,7 +6,7 @@ A small, blind trial of a second model as the reviewer role. **It is a pilot, no
 
 - Packs: `bench --seed 7 --n 20` output; 6 injected packs (number_changed, direction_flipped x2, unsupported_causal, sample_n_wrong, missing_reference) and 2 clean packs, split into two briefs of 4 packs each (`brief_A.txt`, `brief_B.txt`). Pack order was shuffled and renamed `P1`..`P4`; the briefs never name an error type or say how many errors exist.
 - Each brief is a condensed rendering of the pack (report with line numbers, the claims as one line each, `de.csv` in full, group counts, the list of files and columns that exist). `abundance.csv` was left out for length, so mean-abundance claims were not judged. The brief uses a short reviewer instruction written for this pilot, not `prompts/reviewer.md`.
-- The reviewer was the Codex CLI at its default model on the maintainer's machine, text only, no file access. The dispatcher did not record the exact model name, so it is not stated here.
+- The reviewer was Codex called through a local dispatcher as a light agent: model `gpt-6-luna` at `low` reasoning effort (taken from the dispatcher's log, about 29 seconds per call), text only, no file access. This is the lightweight tier, not the strongest model available, so the result says little about what a stronger reviewer would do.
 - Raw replies are `codex_reply_A.json` and `codex_reply_B.json`; `blind_key.json` maps `P1`.. to the pack that was shown. Truth comes from `bench_out/truth.json` of the same seed.
 
 ## Result
