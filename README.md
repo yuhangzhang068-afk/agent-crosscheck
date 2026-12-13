@@ -93,6 +93,24 @@ writes it from `truth.json` (half of the implanted errors caught, half missed, o
 positive on a clean pack) so the scoring logic can be tested. Its numbers say nothing about
 any model, and the AI reviewer row of the benchmark stays empty until a real review is scored.
 
+### Install (optional)
+
+Nothing needs installing: every command above runs from the repository root. To get the
+`crosscheck` command on your path, install the project into a virtual environment. It has no
+dependencies, so nothing else is pulled in:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/crosscheck --help
+.venv/bin/crosscheck verify .cache/pack
+```
+
+Tested in a throwaway virtual environment on macOS, Python 3.14.7: `pip list` showed
+`crosscheck` and `pip` only, `--help` listed the five sub-commands, and `verify` on a clean
+pack printed `14/14 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID` with exit code 0. Not
+tested on Windows, and not tested on Python 3.12 or 3.13.
+
 ## How it works
 
 A **pack** is a report, the data it was computed from, and `claims.json`: one entry per
