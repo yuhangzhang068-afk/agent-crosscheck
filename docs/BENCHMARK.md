@@ -28,9 +28,9 @@ missing_reference         20     20/20        0/20               0
 unsupported_causal         20      0/20       20/20              20
 group_swap                 20      0/20       20/20              20
 unit_mismatch              20      0/20       20/20              20
-ai_reviewer (Codex)         -       TBD         TBD               -
+ai_reviewer (Codex)         -       n/a         n/a               -
 
-TBD = 待 Claude Code 用 score-review 回填（本仓库不调用任何模型，这一栏没有数字）
+n/a = not measured by this command; score a reviewer's report with `crosscheck score-review` (it calls no model, so this row has no numbers)
 clean packs: verify non-VERIFIED 0/280 results, heuristic findings 0
 false VERIFIED (verify accepted the injected claim): 80/140  95% Wilson upper bound 0.6504
 ```

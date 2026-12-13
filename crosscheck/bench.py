@@ -27,7 +27,7 @@ ERROR_TYPES = (
     "group_swap",
     "unit_mismatch",
 )
-AI_REVIEWER = "待 Claude Code 用 score-review 回填"
+AI_REVIEWER = "score a reviewer's report with `crosscheck score-review`"
 NUMBER_RE = re.compile(r"[-+]?\d[\d,]*\.?\d*")
 ROOT = Path(__file__).resolve().parents[1]
 # Two units that do not belong to the same quantity, written on two lines of one metric.
@@ -432,12 +432,12 @@ def format_table(report):
             f"{row['verify_false_verified']:>16}"
         )
     lines.append(
-        f"{'ai_reviewer (Codex)':<20}{'-':>9}{'TBD':>10}{'TBD':>12}{'-':>16}"
+        f"{'ai_reviewer (Codex)':<20}{'-':>9}{'n/a':>10}{'n/a':>12}{'-':>16}"
     )
     clean = report["clean"]
     lines += [
         "",
-        f"TBD = {AI_REVIEWER}（本仓库不调用任何模型，这一栏没有数字）",
+        f"n/a = not measured by this command; {AI_REVIEWER} (it calls no model, so this row has no numbers)",
         f"clean packs: verify non-VERIFIED {clean['verify_non_verified']}/{clean['verify_results']} results, "
         f"heuristic findings {clean['heuristic_findings']}",
     ]
