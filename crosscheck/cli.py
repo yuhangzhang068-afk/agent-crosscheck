@@ -91,7 +91,24 @@ def run_heuristic_baseline(args):
     return exit_code(report["findings"])
 
 
-HANDLERS = {"verify": run_verify, "heuristic-baseline": run_heuristic_baseline}
+def run_bench(args):
+    """``crosscheck bench``: implant known errors and score both tools."""
+    from .bench import BenchError, format_table
+    from .bench import run_bench as build_and_score
+    from .pack import PackError
+
+    try:
+        report = build_and_score(args.seed, args.n, args.out)
+    except (BenchError, PackError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
+    print(format_table(report))
+    print(f"\ntruth: {args.out}/truth.json    report: {args.out}/bench_report.json")
+    return 0
+
+
+HANDLERS = {"verify": run_verify, "heuristic-baseline": run_heuristic_baseline,
+            "bench": run_bench}
 
 
 def main(argv=None):
