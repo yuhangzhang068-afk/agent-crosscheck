@@ -81,7 +81,7 @@ L6 bench（旁路，不进主流程）
 **必须先答的两个（作者点名）：**
 
 - **R1 `codex-plugin-cc` 能否非交互调用**：只在一条路径上成立——`commands/review.md` 写明前台执行 `node "${CLAUDE_PLUGIN_ROOT}/scripts/codex-companion.mjs" review "$ARGUMENTS"` 并把 stdout 原样返回，因此"前台 `--wait` + stdout 落盘成文件"可行。**headless / 无 Claude Code 会话未验证**，且按规则我不能实测。缓解：X4 只写这条路径；台账只依赖落盘文件，不依赖会话。
-- **R2 是否需要订阅或 Key**：README "Requirements" 原文为 "ChatGPT subscription (incl. Free) or OpenAI API key."，并说明使用本机 Codex CLI 的登录态、不另起 runtime。**作者有 ChatGPT 订阅 → 满足，不需要 OpenAI API Key。** 本仓库仍不写入任何 Key，只在文档写明前提。
+- **R2 是否需要订阅或 Key**：README "Requirements" 原文为 "ChatGPT subscription (incl. Free) or OpenAI API key."，并说明使用本机 Codex CLI 的登录态、不另起 runtime。**用 ChatGPT 订阅登录即满足，不需要 OpenAI API Key。** 本仓库仍不写入任何 Key，只在文档写明前提。
 
 **其余风险：**
 

@@ -31,7 +31,7 @@
 | 仓库状态 | `archived=false`，stars 35,885，forks 2,509，open issues 555，创建于 2026-03-30 |
 | 运行环境 | Node.js >= 18.18.0（`package.json` 的 `engines`） |
 | 认证要求 | README "Requirements" 原文：**"ChatGPT subscription (incl. Free) or OpenAI API key."** 并注明用量计入 Codex 额度。FAQ 原文："This plugin uses your local Codex CLI authentication."、"Does the plugin use a separate Codex runtime? No." |
-| 与作者的关系 | **作者有 ChatGPT 订阅 → 满足认证要求，不需要 OpenAI API Key。** 本项目仍不写入任何 key，只在文档里说明前提。 |
+| 与作者的关系 | **用 ChatGPT 订阅登录即满足认证要求，不需要 OpenAI API Key。** 本项目仍不写入任何 key，只在文档里说明前提。 |
 
 命令与能力（README 与 `commands/review.md` 原文要点）：
 
@@ -75,7 +75,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/codex-companion.mjs" review "$ARGUMENTS"
 
 - 工具含 `codereview`（"Professional reviews with severity levels and actionable feedback"）、`consensus`（"Get expert opinions from multiple AI models with stance steering"）、`precommit`、`debug`、`planner`、`thinkdeep`、`chat`。
 - `clink`（CLI + Link）：把外部 CLI（Gemini CLI、Codex CLI、Claude Code）作为隔离子代理拉起，可指定 `planner` / `codereviewer` 等角色，README 示例原文：`clink with codex codereviewer to audit auth module for security issues`。
-- **未验证**：`clink` 是否完全复用 Codex CLI 的登录态（若是，则可复用作者的 ChatGPT 订阅而不必配 OpenAI API Key）。我没有实查 `docs/tools/clink.md`。
+- **未验证**：`clink` 是否完全复用 Codex CLI 的登录态（若是，则可复用 ChatGPT 订阅登录而不必配 OpenAI API Key）。我没有实查 `docs/tools/clink.md`。
 
 **与我们的关系**：`codereview` / `consensus` 产出的是自由文本审查意见，不产出"主张-证据-verdict"结构，也不做确定性证据核对。`consensus` 的多模型共识**不是**交叉审核——我们要的是独立第二方按固定规则审，不是投票。记录为备选，不采用。
 
