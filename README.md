@@ -39,6 +39,11 @@ together, so that is a sanity check, not evidence of coverage on real reports.
 
 Details and the per-row verdicts: [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 
+First look at the AI reviewer row, as a blind pilot (8 packs, one run, not a rate): Codex
+caught 5 of 6 injected errors, including both kinds `verify` cannot see, missed the one
+`verify` catches by construction, and raised nothing on 2 clean packs.
+[Details and caveats](docs/pilot_codex_20261213/README.md).
+
 ## Three minutes
 
 Python 3.12 or newer (run on 3.14.7), standard library only. From the repository root:

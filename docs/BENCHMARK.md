@@ -81,3 +81,10 @@ written together; it is not evidence about real reports.
   comparison between tools and an AI reviewer is unmeasured.
 - The scoring counts a pack as detected only when the tool flags the altered claim or
   line. A tool that flags something else in the same pack is not credited.
+
+## AI reviewer pilot
+
+A blind pilot of a second model in the reviewer role, 8 packs and one run, is written up in
+[`docs/pilot_codex_20261213/README.md`](pilot_codex_20261213/README.md). It caught 5 of 6
+injected errors and raised nothing on 2 clean packs, including both kinds `verify` cannot
+see; it missed the one `verify` catches by construction. It is a pilot, not a rate.

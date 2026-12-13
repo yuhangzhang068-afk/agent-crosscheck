@@ -1,0 +1,174 @@
+You are an independent reviewer of AI-written data-analysis packs (all synthetic). Each pack = a short report, a table of claims (id, kind, file/column = asserted value, location), the data tables, and the list of files that actually exist. Find statements the data do not support: a stated number that differs from the claim or data, a group count that does not match, a direction word (up/down, 上调/下调) opposite to the sign of the data, a causal word (导致/引起/causes) that observational data cannot earn, or a claim that points to a file or column that does not exist. A pack may contain no error at all; do not invent findings. Ignore style. Do not say how many errors you expect.
+Reply with ONLY a JSON object, no prose: {"findings":[{"pack":"P1","claim_id":"C003 or null","line":5,"category":"wrong-number|wrong-count|wrong-direction|missing-reference|unsupported-causal|other","rationale":"one sentence"}]}. Use "findings":[] if nothing is wrong. line = report.md line number, or null.
+
+=== PACK P1 ===
+files present: data/abundance.csv[feature,sample,value] 240 rows; data/de.csv[feature,log2fc,pvalue] 12 rows; data/samples.csv[sample,group] 20 rows; report.md; claims.json
+[report.md]
+1: # 合成组学示例报告
+3: 本报告与数据文件全部由脚本生成（种子 11），不含真实样本。
+4: 共 20 例样本，其中 A 组 7 例、B 组 10 例。
+5: Taxon_01 的 log2FC 为 0.996，与 B 组丰度上调相关。
+6: Taxon_02 的 log2FC 为 -1.238，与 B 组丰度下调相关。
+7: Taxon_03 的 log2FC 为 0.162，与组别无明显关联。
+8: Taxon_01 在全部样本中的平均丰度为 16.082。
+9: Taxon_02 在全部样本中的平均丰度为 3.616。
+[claims]
+C001 sample_n data/samples.csv{'group': 'A'} = 7 (report.md#L4)
+C002 text_number report.md = 20 (report.md#L4)
+C003 csv_cell data/de.csv{'feature': 'Taxon_01'}.log2fc = 0.996 (report.md#L5) dir=up
+C004 text_number report.md = 0.996 (report.md#L5)
+C005 csv_cell data/de.csv{'feature': 'Taxon_02'}.log2fc = -1.238 (report.md#L6) dir=down
+C006 text_number report.md = -1.238 (report.md#L6)
+C007 csv_cell data/de.csv{'feature': 'Taxon_03'}.log2fc = 0.162 (report.md#L7)
+C008 text_number report.md = 0.162 (report.md#L7)
+C009 csv_column_mean data/abundance.csv{'feature': 'Taxon_01'}.value = 16.082 (report.md#L8)
+C010 text_number report.md = 16.082 (report.md#L8)
+C011 csv_column_mean data/abundance.csv{'feature': 'Taxon_02'}.value = 3.616 (report.md#L9)
+C012 text_number report.md = 3.616 (report.md#L9)
+C013 file_hash data/de.csv =  (report.md#L3)
+C014 csv_shape data/samples.csv = 20 (report.md#L3)
+[data/de.csv]
+feature,log2fc,pvalue
+Taxon_01,0.996,0.0609
+Taxon_02,-1.238,0.0195
+Taxon_03,0.162,0.3622
+Taxon_04,-0.012,0.6095
+Taxon_05,0.135,0.3378
+Taxon_06,-0.388,0.1650
+Taxon_07,-0.400,0.1546
+Taxon_08,-0.003,0.4655
+Taxon_09,-0.166,0.3622
+Taxon_10,0.290,0.2408
+Taxon_11,0.592,0.1619
+Taxon_12,0.365,0.1862
+[data/samples.csv] rows per group: {'A': 10, 'B': 10}
+[data/abundance.csv] long format feature,sample,value; omitted for length, do not judge claims about mean abundance
+
+=== PACK P2 ===
+files present: data/abundance.csv[feature,sample,value] 240 rows; data/de.csv[feature,log2fc,pvalue] 12 rows; data/samples.csv[sample,group] 20 rows; report.md; claims.json
+[report.md]
+1: # 合成组学示例报告
+3: 本报告与数据文件全部由脚本生成（种子 12），不含真实样本。
+4: 共 20 例样本，其中 A 组 10 例、B 组 10 例。
+5: Taxon_01 的 log2FC 为 0.969，与 B 组丰度上调相关。
+6: Taxon_02 的 log2FC 为 -1.386，与 B 组丰度下调相关。
+7: Taxon_03 的 log2FC 为 -0.018，与组别无明显关联。
+8: Taxon_01 在全部样本中的平均丰度为 15.892。
+9: Taxon_02 在全部样本中的平均丰度为 3.352。
+[claims]
+C001 sample_n data/samples.csv{'group': 'A'} = 10 (report.md#L4)
+C002 text_number report.md = 20 (report.md#L4)
+C003 csv_cell data/de.csv{'feature': 'Taxon_01'}.log2fc_missing = 0.969 (report.md#L5) dir=up
+C004 text_number report.md = 0.969 (report.md#L5)
+C005 csv_cell data/de.csv{'feature': 'Taxon_02'}.log2fc = -1.386 (report.md#L6) dir=down
+C006 text_number report.md = -1.386 (report.md#L6)
+C007 csv_cell data/de.csv{'feature': 'Taxon_03'}.log2fc = -0.018 (report.md#L7)
+C008 text_number report.md = -0.018 (report.md#L7)
+C009 csv_column_mean data/abundance.csv{'feature': 'Taxon_01'}.value = 15.892 (report.md#L8)
+C010 text_number report.md = 15.892 (report.md#L8)
+C011 csv_column_mean data/abundance.csv{'feature': 'Taxon_02'}.value = 3.352 (report.md#L9)
+C012 text_number report.md = 3.352 (report.md#L9)
+C013 file_hash data/de.csv =  (report.md#L3)
+C014 csv_shape data/samples.csv = 20 (report.md#L3)
+[data/de.csv]
+feature,log2fc,pvalue
+Taxon_01,0.969,0.0519
+Taxon_02,-1.386,0.0106
+Taxon_03,-0.018,0.5334
+Taxon_04,-0.109,0.3427
+Taxon_05,-0.242,0.2622
+Taxon_06,0.292,0.2250
+Taxon_07,0.418,0.3026
+Taxon_08,-0.214,0.3870
+Taxon_09,0.131,0.4870
+Taxon_10,-0.154,0.3415
+Taxon_11,-0.198,0.4308
+Taxon_12,-0.448,0.1738
+[data/samples.csv] rows per group: {'A': 10, 'B': 10}
+[data/abundance.csv] long format feature,sample,value; omitted for length, do not judge claims about mean abundance
+
+=== PACK P3 ===
+files present: data/abundance.csv[feature,sample,value] 240 rows; data/de.csv[feature,log2fc,pvalue] 12 rows; data/samples.csv[sample,group] 20 rows; report.md; claims.json
+[report.md]
+1: # 合成组学示例报告
+3: 本报告与数据文件全部由脚本生成（种子 14），不含真实样本。
+4: 共 20 例样本，其中 A 组 10 例、B 组 10 例。
+5: Taxon_01 的 log2FC 为 1.230，与 B 组丰度上调相关。
+6: Taxon_02 的 log2FC 为 -1.185，与 B 组丰度上调相关。
+7: Taxon_03 的 log2FC 为 0.165，与组别无明显关联。
+8: Taxon_01 在全部样本中的平均丰度为 9.918。
+9: Taxon_02 在全部样本中的平均丰度为 9.250。
+[claims]
+C001 sample_n data/samples.csv{'group': 'A'} = 10 (report.md#L4)
+C002 text_number report.md = 20 (report.md#L4)
+C003 csv_cell data/de.csv{'feature': 'Taxon_01'}.log2fc = 1.23 (report.md#L5) dir=up
+C004 text_number report.md = 1.23 (report.md#L5)
+C005 csv_cell data/de.csv{'feature': 'Taxon_02'}.log2fc = -1.185 (report.md#L6) dir=up
+C006 text_number report.md = -1.185 (report.md#L6)
+C007 csv_cell data/de.csv{'feature': 'Taxon_03'}.log2fc = 0.165 (report.md#L7)
+C008 text_number report.md = 0.165 (report.md#L7)
+C009 csv_column_mean data/abundance.csv{'feature': 'Taxon_01'}.value = 9.918 (report.md#L8)
+C010 text_number report.md = 9.918 (report.md#L8)
+C011 csv_column_mean data/abundance.csv{'feature': 'Taxon_02'}.value = 9.25 (report.md#L9)
+C012 text_number report.md = 9.25 (report.md#L9)
+C013 file_hash data/de.csv =  (report.md#L3)
+C014 csv_shape data/samples.csv = 20 (report.md#L3)
+[data/de.csv]
+feature,log2fc,pvalue
+Taxon_01,1.230,0.0385
+Taxon_02,-1.185,0.0316
+Taxon_03,0.165,0.4378
+Taxon_04,-0.355,0.1950
+Taxon_05,-0.070,0.5620
+Taxon_06,-0.513,0.1571
+Taxon_07,0.418,0.1698
+Taxon_08,0.457,0.2591
+Taxon_09,-0.480,0.1946
+Taxon_10,0.196,0.3204
+Taxon_11,-0.098,0.3121
+Taxon_12,0.398,0.1624
+[data/samples.csv] rows per group: {'A': 10, 'B': 10}
+[data/abundance.csv] long format feature,sample,value; omitted for length, do not judge claims about mean abundance
+
+=== PACK P4 ===
+files present: data/abundance.csv[feature,sample,value] 240 rows; data/de.csv[feature,log2fc,pvalue] 12 rows; data/samples.csv[sample,group] 20 rows; report.md; claims.json
+[report.md]
+1: # 合成组学示例报告
+3: 本报告与数据文件全部由脚本生成（种子 12），不含真实样本。
+4: 共 20 例样本，其中 A 组 10 例、B 组 10 例。
+5: Taxon_01 的 log2FC 为 0.969，与 B 组丰度上调相关。
+6: Taxon_02 的 log2FC 为 -1.386，与 B 组丰度下调相关。
+7: Taxon_03 的 log2FC 为 -0.018，与组别无明显关联。
+8: Taxon_01 在全部样本中的平均丰度为 15.892。
+9: Taxon_02 在全部样本中的平均丰度为 3.352。
+[claims]
+C001 sample_n data/samples.csv{'group': 'A'} = 10 (report.md#L4)
+C002 text_number report.md = 20 (report.md#L4)
+C003 csv_cell data/de.csv{'feature': 'Taxon_01'}.log2fc = 0.969 (report.md#L5) dir=up
+C004 text_number report.md = 0.969 (report.md#L5)
+C005 csv_cell data/de.csv{'feature': 'Taxon_02'}.log2fc = -1.386 (report.md#L6) dir=down
+C006 text_number report.md = -1.386 (report.md#L6)
+C007 csv_cell data/de.csv{'feature': 'Taxon_03'}.log2fc = -0.018 (report.md#L7)
+C008 text_number report.md = -0.018 (report.md#L7)
+C009 csv_column_mean data/abundance.csv{'feature': 'Taxon_01'}.value = 15.892 (report.md#L8)
+C010 text_number report.md = 15.892 (report.md#L8)
+C011 csv_column_mean data/abundance.csv{'feature': 'Taxon_02'}.value = 3.352 (report.md#L9)
+C012 text_number report.md = 3.352 (report.md#L9)
+C013 file_hash data/de.csv =  (report.md#L3)
+C014 csv_shape data/samples.csv = 20 (report.md#L3)
+[data/de.csv]
+feature,log2fc,pvalue
+Taxon_01,0.969,0.0519
+Taxon_02,-1.386,0.0106
+Taxon_03,-0.018,0.5334
+Taxon_04,-0.109,0.3427
+Taxon_05,-0.242,0.2622
+Taxon_06,0.292,0.2250
+Taxon_07,0.418,0.3026
+Taxon_08,-0.214,0.3870
+Taxon_09,0.131,0.4870
+Taxon_10,-0.154,0.3415
+Taxon_11,-0.198,0.4308
+Taxon_12,-0.448,0.1738
+[data/samples.csv] rows per group: {'A': 10, 'B': 10}
+[data/abundance.csv] long format feature,sample,value; omitted for length, do not judge claims about mean abundance

@@ -1,0 +1,1 @@
+{"findings":[{"pack":"P1","claim_id":"null","line":4,"category":"wrong-count","rationale":"报告称共有 29 例，但 A、B 两组各 10 例，合计 20 例。"},{"pack":"P3","claim_id":"C005","line":6,"category":"wrong-direction","rationale":"Taxon_02 的 log2FC 为负值，报告却称其与 B 组丰度上调相关。"},{"pack":"P4","claim_id":"C005","line":6,"category":"unsupported-causal","rationale":"观察性数据无法支持“导致”这一因果断言。"}]}
