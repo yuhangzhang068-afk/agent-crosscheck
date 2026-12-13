@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crosscheck.claims/0.1",
+  "title": "crosscheck claims",
+  "description": "Claim list of an artifact pack. Every claim has a stable id, one of six fixed kinds, a locator into report.md and kind-specific params. 'note' and 'text' never take part in a verdict.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "claims"],
+  "properties": {
+    "schema": { "const": "crosscheck.claims/0.1" },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "type", "text", "locator", "params"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^C[0-9]{3,}$",
+          "description": "Stable id, unique inside the pack (C001, C002, ...)."
+        },
+        "kind": {
+          "enum": ["file_hash", "csv_cell", "csv_shape", "csv_column_mean", "sample_n", "text_number"],
+          "description": "Which of the six primitives checks this claim. Any other value is verdict INVALID."
+        },
+        "type": {
+          "enum": ["numeric", "count", "hash"],
+          "description": "What the claim asserts: a number, a count/shape, or a file hash."
+        },
+        "text": {
+          "type": "string",
+          "description": "The sentence as written by the producer. Not used in any verdict."
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "^[^#]+#L[0-9]+$",
+          "description": "Where the sentence lives: file#L<line>, e.g. report.md#L12."
+        },
+        "params": { "type": "object" },
+        "asserts_direction": {
+          "enum": ["up", "down"],
+          "description": "Optional; only heuristic-baseline H2 reads it."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The producer's own confidence. Not used in any verdict."
+        },
+        "note": {
+          "type": "string",
+          "description": "Free text. Never verified, rendered separately."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "file_hash" } }, "required": ["kind"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/file_hash_params" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "csv_cell" } }, "required": ["kind"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/csv_cell_params" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "csv_shape" } }, "required": ["kind"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/csv_shape_params" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "csv_column_mean" } }, "required": ["kind"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/csv_column_mean_params" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "sample_n" } }, "required": ["kind"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/sample_n_params" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "text_number" } }, "required": ["kind"] },
+          "then": { "properties": { "params": { "$ref": "#/$defs/text_number_params" } } }
+        }
+      ]
+    },
+    "relpath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*(^|/)\\.\\.(/|$))(?!/)[^\\\\]+$",
+      "description": "Path relative to the pack root. Absolute paths and '..' components are verdict INVALID."
+    },
+    "where": {
+      "type": "object",
+      "description": "Row filter: every column:value pair must match (compared as text)."
+    },
+    "file_hash_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" }
+      }
+    },
+    "csv_cell_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "where", "column", "expected"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "where": { "$ref": "#/$defs/where" },
+        "column": { "type": "string", "minLength": 1 },
+        "expected": { "type": ["string", "number"] },
+        "tol": { "type": "number", "minimum": 0 }
+      }
+    },
+    "csv_shape_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "rows": { "type": "integer", "minimum": 0, "description": "Data rows, header excluded." },
+        "cols": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "csv_column_mean_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "column", "expected"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "column": { "type": "string", "minLength": 1 },
+        "where": { "$ref": "#/$defs/where" },
+        "expected": { "type": "number" },
+        "tol": { "type": "number", "minimum": 0 }
+      }
+    },
+    "sample_n_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "expected"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "where": { "$ref": "#/$defs/where" },
+        "expected": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "text_number_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "quote", "value"],
+      "properties": {
+        "file": { "$ref": "#/$defs/relpath" },
+        "quote": { "type": "string", "minLength": 1, "description": "Exact substring of the file text." },
+        "value": { "type": "number" },
+        "tol": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}
