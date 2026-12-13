@@ -1,0 +1,177 @@
+# crosscheck
+
+**crosscheck cross-checks an AI-written data analysis.** It recomputes every number the
+report states from the data files, flags causal wording and direction errors with two
+plain rules, and measures both with an implanted-error benchmark — all in the Python
+standard library, with no model call and no dependency.
+
+中文摘要：crosscheck 是一个纯标准库的"AI 产出交叉审核"工具包。它把报告里每句带数字的结论写成可核对的主张（`claims.json`），用六个固定原语从数据文件重算并给出四档判定；用两条规则（非 AI）抓因果措辞与方向写反；再用一个植入 5 类错误、共 100 个包的基准，实测每个工具能抓到什么、抓不到什么。v0.1 不调用任何模型，AI 审查者那一栏留空待回填。
+
+## Benchmark (real run, `seed=7`, `n=20`)
+
+```
+error_type           injected    verify   heuristic  false_VERIFIED
+number_changed             20     20/20        0/20               0
+sample_n_wrong             20     20/20        0/20               0
+direction_flipped          20      0/20       20/20              20
+missing_reference         20     20/20        0/20               0
+unsupported_causal         20      0/20       20/20              20
+ai_reviewer (Codex)         -       TBD         TBD               -
+
+TBD = 待 Claude Code 回填（本仓库不调用任何模型，这一栏没有数字）
+clean packs: verify non-VERIFIED 0/280 results, heuristic findings 0
+false VERIFIED (verify accepted the injected claim): 40/100  95% Wilson upper bound 0.4980
+```
+
+And what a broken pack looks like (`report.md` edited, one value changed in `data/de.csv`):
+
+```
+? C002 text_number UNVERIFIABLE  expected=20 actual=None  (quote not found)
+✗ C003 csv_cell REFUTED  expected=1.315 actual=9.9  (value differs)
+10/14 VERIFIED, 2 REFUTED, 2 UNVERIFIABLE, 0 INVALID
+```
+
+Details and the per-row verdicts: [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
+
+## Three minutes
+
+Python 3.12 or newer (run on 3.14.7), standard library only. From the repository root:
+
+```bash
+python3 examples/synth_omics/make_pack.py --seed 7 --out .cache/pack
+python3 -m crosscheck verify .cache/pack --out .cache/verify_report.json
+python3 -m crosscheck heuristic-baseline .cache/pack --out .cache/heuristic_report.json
+python3 -m crosscheck bench --seed 7 --n 20 --out .cache/bench_out
+```
+
+Real output of the first three, in a clean output directory (the path in the first line is
+whatever `--out` you pass):
+
+```
+wrote pack seed=7 -> .cache/pack (14 claims, 6 files)
+14/14 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID          # verify, exit 0
+heuristic-baseline (rule program, not an AI)
+0 finding(s)                                                    # exit 0
+```
+
+`verify` exit codes: `0` all verified, `1` something refuted or invalid, `2` only
+unverifiable, `3` pack-level error. `heuristic-baseline`: `0` nothing, `1` an error,
+`2` warnings only. `bench` always exits `0`. The fourth command prints the table above.
+
+## How it works
+
+A **pack** is a report, the data it was computed from, and `claims.json`: one entry per
+checkable sentence, with an id, a line number, a primitive and the value the data is
+supposed to have.
+
+| Primitive | Checks |
+|---|---|
+| `file_hash` | a file's sha256 |
+| `csv_cell` | one cell, selected by a `where` match, against an expected value and a tolerance |
+| `csv_shape` | row and column counts |
+| `csv_column_mean` | the mean of a column, optionally filtered, with a tolerance |
+| `sample_n` | the number of rows matching a filter |
+| `text_number` | that a quoted sentence in a text file contains the stated number |
+
+Verdicts: `VERIFIED`, `REFUTED`, `UNVERIFIABLE`, `INVALID`. The rule that matters is the
+constructive one: **a checker that cannot tell writes `UNVERIFIABLE`; it never guesses, and
+a claim that was never checked does not count as verified.**
+
+`heuristic-baseline` is two rules, not an AI, and says so in its output: H1 flags causal
+wording on a line that only shows an association, H2 flags a direction word that
+contradicts the sign of the value. A second model reviews what both programs cannot see;
+`prompts/reviewer.md` and `skills/crosscheck/SKILL.md` describe how, and
+`schemas/review_report.schema.json` fixes the shape of its answer. Roles, data flow and
+field rules: [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
+
+## Built on
+
+Formats and ideas were borrowed; no code was vendored and the runtime has zero
+dependencies. See [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md) and
+[`docs/research/BORROW_CHECK_V01.md`](docs/research/BORROW_CHECK_V01.md).
+
+- **reverify** (MIT) — fixed `kind` + `params` primitives, the result record, verdict
+  constants, the `receipt` fields, and reporting false-VERIFIED with a Wilson bound.
+- **AgentClaimGuard** (Apache-2.0) — the claim skeleton (`id`, `type`, `confidence`,
+  free-form metadata), reference-style evidence binding, the `required` / `found` pair.
+- **attest** (Apache-2.0) — "a missing verdict is never a pass", and reporting claim
+  coverage separately from the score.
+- **codex-plugin-cc** (Apache-2.0) — the strict schema style, the severity ladder and
+  confidence field, and the reviewer invocation documented in the skill.
+- **flow-next** (MIT) — a receipt is issued only when the run is fully known (fail closed).
+
+## What we added
+
+- Six primitives aimed at data-analysis packs: file hash, CSV cell, CSV shape, column
+  mean with tolerance, sample count, and a number inside a quoted sentence.
+- Four verdicts with the constructive rule, and evidence that always carries both
+  `expected` and `actual` on failure.
+- `heuristic-baseline`: two rules, explicitly not an AI, so the benchmark can compare a
+  rule program with a model on the same packs.
+- An implanted-error benchmark: 5 error types × 20 packs, a truth file, per-type recall,
+  clean-pack false positives, false VERIFIED and its 95% Wilson upper bound.
+- Two JSON Schemas (`claims`, `review_report`) and a standard-library subset validator
+  that checks the generated packs against them.
+- A protocol document, a producer prompt, a reviewer prompt and a skill for driving a
+  second model.
+
+## Limits
+
+- **The deterministic checker cannot see meaning.** In the benchmark it accepted 40 of
+  100 implanted errors: a flipped direction word and an unearned causal claim both leave
+  the numbers intact. That is the whole reason a second model is part of the design.
+- **The heuristic is two rules.** It caught nothing in the three numeric rows, and its
+  0 false positives on clean packs is weak evidence, because the generator and the rules
+  were written together. On a real report H1 will warn on legitimate causal sentences,
+  for example after an intervention; a warning is not an error.
+- **No AI reviewer was run.** The benchmark row is empty on purpose. Nothing in this
+  repository calls a model, and no number for that row should be filled in from memory.
+- **The manifest is not checked**, and `claims.json` is not listed in it. Data edited
+  after the manifest was written is caught only if a claim covers the file.
+- **The benchmark is small and synthetic**: one pack shape, 20 injections per type, one
+  seed, and no real analysis. Two further error types (swapped group names, mismatched
+  units) are deferred to v0.2.
+- **Not in v0.1**: the ledger command (its format is specified), claim dependencies and
+  invalidation, an interface for importing an external review, CI.
+- **Schema validation** uses a small standard-library subset validator, not a full JSON
+  Schema implementation; it covers the keywords these two schemas use.
+
+## Related work
+
+- **reverify** — <https://github.com/2akouwu/reverify>: a verifier for binary-analysis
+  claims with a fixed primitive set and a receipt. Same shape, different domain.
+- **attest** — <https://github.com/peace-orefejo/attest>: checks an agent run's tool
+  outputs and claims with a `pass` / `review` / `block` report. We borrow its verdict
+  discipline; we recompute values inside a pack instead of reading a run log.
+- **AgentClaimGuard** — <https://github.com/konoeph/AgentClaimGuard>: checks that a
+  claim's evidence references and tool results exist. It does not recompute a number, so
+  it cannot stand in for the six primitives.
+- **flow-next** — <https://github.com/gmickel/flow-next>: one model builds a feature and
+  another reviews it, with a fail-closed gate receipt. It reviews code changes; we check
+  data-analysis artifacts.
+- **codex-plugin-cc** — <https://github.com/openai/codex-plugin-cc>: runs a second model
+  as an adversarial reviewer over a git target. We document its usage for the reviewer
+  role and reuse its review-output field style.
+
+Also examined and not merged: frictionless-py (table validation), jsonschema (the schema
+library itself), skill-codex (a different Codex bridge), Callimachus (AGPL, recorded
+only). The search notes are in `docs/research/BORROW_CHECK_V01.md`.
+
+## Layout
+
+```
+crosscheck/        pack.py verify.py heuristic.py bench.py stats.py cli.py
+schemas/           claims.schema.json review_report.schema.json
+examples/synth_omics/make_pack.py     synthetic pack generator (fixed seed)
+prompts/           producer.md reviewer.md
+skills/crosscheck/SKILL.md
+docs/              PROTOCOL.md DATA.md BENCHMARK.md THIRD_PARTY.md research/
+tests/             unittest, standard library only
+tools/             scan_secrets.py (pre-commit scan)
+```
+
+Run the tests with `python3 -m unittest discover -s tests`.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE) and [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md).
