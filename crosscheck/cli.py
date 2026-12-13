@@ -5,6 +5,8 @@ the handler imports (``verify.py``, ``heuristic.py``, ``bench.py``).
 """
 
 import argparse
+import json
+import sys
 
 from . import __version__
 
@@ -45,8 +47,39 @@ def build_parser():
     return parser
 
 
+def write_report(path, report):
+    """Write a JSON report with LF endings."""
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        json.dump(report, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+
+
+def run_verify(args):
+    """``crosscheck verify``: deterministic check of every claim."""
+    from .pack import PackError
+    from .verify import exit_code, format_line, format_summary, verify_pack
+
+    try:
+        report = verify_pack(args.pack_dir)
+    except PackError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
+    for item in report["results"]:
+        print(format_line(item))
+    print(format_summary(report["summary"]))
+    if args.out:
+        write_report(args.out, report)
+    return exit_code(report["results"])
+
+
+HANDLERS = {"verify": run_verify}
+
+
 def main(argv=None):
     """Parse ``argv`` and dispatch; returns the process exit code."""
     args = build_parser().parse_args(argv)
-    print(f"not implemented: {args.command}")
-    return 2
+    handler = HANDLERS.get(args.command)
+    if handler is None:
+        print(f"not implemented: {args.command}")
+        return 2
+    return handler(args)
