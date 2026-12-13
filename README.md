@@ -42,10 +42,10 @@ And what a broken pack looks like (`report.md` edited, one value changed in `dat
 
 Details and the per-row verdicts: [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 
-First look at the AI reviewer row, as a blind pilot (8 packs, one run, not a rate): Codex
-(a light-tier model, `gpt-6-luna` at low effort) caught 5 of 6 injected errors, including both kinds `verify` cannot see, missed the one
-`verify` catches by construction, and raised nothing on 2 clean packs.
-[Details and caveats](docs/pilot_codex_20261213/README.md).
+First look at the AI reviewer row, as two blind pilots (16 injected packs and 4 clean, not a
+rate): Codex (a light-tier model, `gpt-6-luna` at low effort) caught 13 of 16, raised nothing
+on the 4 clean packs, and missed mostly `missing_reference`, the kind `verify` catches
+deterministically. `group_swap` was not tested. [Details and caveats](docs/pilot_codex_20261213/README.md).
 
 ## Three minutes
 

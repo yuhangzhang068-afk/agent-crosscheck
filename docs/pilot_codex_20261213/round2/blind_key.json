@@ -1,0 +1,20 @@
+{
+ "1": {
+  "P1": "injected/unsupported_causal_17",
+  "P2": "clean/seed_18",
+  "P3": "injected/direction_flipped_09",
+  "P4": "injected/number_changed_12"
+ },
+ "2": {
+  "P1": "injected/unit_mismatch_03",
+  "P2": "injected/missing_reference_14",
+  "P3": "clean/seed_16",
+  "P4": "injected/sample_n_wrong_13"
+ },
+ "3": {
+  "P1": "injected/missing_reference_17",
+  "P2": "injected/direction_flipped_10",
+  "P3": "injected/unsupported_causal_11",
+  "P4": "injected/unit_mismatch_07"
+ }
+}

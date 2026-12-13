@@ -1,0 +1,1 @@
+{"findings":[{"pack":"P2","claim_id":"C004","line":5,"category":"missing-reference","rationale":"C004 指向的 missing_C004.csv 不存在，无法用该引用支持报告中的数值。"},{"pack":"P4","claim_id":"C001","line":4,"category":"wrong-count","rationale":"A 组和 B 组分别为 10 例，报告却称 A 组有 12 例。"}]}

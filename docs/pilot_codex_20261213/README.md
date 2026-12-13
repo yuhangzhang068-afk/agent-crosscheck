@@ -30,3 +30,24 @@ A small, blind trial of a second model as the reviewer role. **It is a pilot, no
 - 6 injected packs and 2 clean packs cannot support a recall or false-positive rate. Do not quote 5/6 as one.
 - The generator writes simple, uniform reports, so the errors are easy to see for a language model. A real analysis is harder.
 - The brief was condensed by hand and omitted the abundance table; a reviewer working from the full pack might do better or worse.
+
+## Round 2 (same day): 10 more injected packs, 2 clean
+
+Same method, a more compact brief (`round2/brief_*.txt`, replies in `round2/codex_reply_*.json`, packs in `round2/blind_key.json`), same light-tier reviewer (`gpt-6-luna`, low effort, from the dispatcher log). Hits are scored by hand: a finding counts when it names the injected claim or its report line.
+
+| error type | round 1 | round 2 | both |
+|---|---|---|---|
+| number_changed | 1/1 | 1/1 | 2/2 |
+| sample_n_wrong | 1/1 | 1/1 | 2/2 |
+| direction_flipped | 2/2 | 2/2 | 4/4 |
+| unsupported_causal | 1/1 | 2/2 | 3/3 |
+| missing_reference | 0/1 | 1/2 | **1/3** |
+| unit_mismatch | not run | 1/2 | 1/2 |
+| group_swap | not run | not run | **not tested** |
+| clean packs with a finding | 0/2 | 0/2 | 0/4 |
+
+13 of 16 injected errors caught, nothing raised on 4 clean packs. What did not happen:
+
+- `group_swap` was **not tested**. The batch holding two group_swap packs timed out twice (480 s and 600 s) and one earlier six-pack batch also timed out; a later call was refused because the subscription quota was used up. No result was invented for them.
+- The misses are concentrated: `missing_reference` (2 of 3 missed) and one `unit_mismatch`. The first is the kind `verify` catches deterministically, which supports the split of work, but with 2 to 3 packs per type these are observations, not rates.
+- The brief was condensed by hand and omitted the abundance table; the reviewer is the lightweight tier. A stronger model, a full pack or `prompts/reviewer.md` could do better or worse.

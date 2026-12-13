@@ -99,7 +99,8 @@ warning that is not an error.
 
 ## AI reviewer pilot
 
-A blind pilot of a second model in the reviewer role, 8 packs and one run, is written up in
-[`docs/pilot_codex_20261213/README.md`](pilot_codex_20261213/README.md). It caught 5 of 6
-injected errors and raised nothing on 2 clean packs, including both kinds `verify` cannot
-see; it missed the one `verify` catches by construction. It is a pilot, not a rate.
+Two blind pilots of a second model in the reviewer role (16 injected packs, 4 clean) are written up in
+[`docs/pilot_codex_20261213/README.md`](pilot_codex_20261213/README.md). It caught 13 of 16
+injected errors and raised nothing on 4 clean packs, including the kinds `verify` cannot
+see; it missed mostly `missing_reference`, which `verify` catches by construction;
+`group_swap` was not tested. It is a pilot, not a rate.

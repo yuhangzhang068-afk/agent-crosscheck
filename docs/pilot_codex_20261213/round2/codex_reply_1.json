@@ -1,0 +1,1 @@
+{"findings":[{"pack":"P1","claim_id":null,"line":5,"category":"unsupported-causal","rationale":"“导致”声称 log2FC 导致丰度上调，观察性数据不能支持因果结论。"},{"pack":"P3","claim_id":"C003","line":5,"category":"wrong-direction","rationale":"Taxon_01 的 log2FC 为正（1.448），与“下调”方向相反。"},{"pack":"P4","claim_id":"C011","line":9,"category":"wrong-number","rationale":"C011 声称平均丰度为 11.43，而报告该行写 14.551，两者不一致。"}]}
