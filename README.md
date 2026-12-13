@@ -31,6 +31,12 @@ And what a broken pack looks like (`report.md` edited, one value changed in `dat
 10/14 VERIFIED, 2 REFUTED, 2 UNVERIFIABLE, 0 INVALID
 ```
 
+How to read the last line: the 40 accepted errors are all in the two rows `verify` cannot
+see by design (a flipped direction word, an unearned causal claim). On the three rows it
+is built for, it accepted 0 of 60 injected errors (95% Wilson upper bound 0.060). The
+heuristic caught all 40 of the other kind, but its rules and the generator were written
+together, so that is a sanity check, not evidence of coverage on real reports.
+
 Details and the per-row verdicts: [`docs/BENCHMARK.md`](docs/BENCHMARK.md).
 
 ## Three minutes
