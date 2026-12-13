@@ -72,7 +72,26 @@ def run_verify(args):
     return exit_code(report["results"])
 
 
-HANDLERS = {"verify": run_verify}
+def run_heuristic_baseline(args):
+    """``crosscheck heuristic-baseline``: the two rule programs (not an AI)."""
+    from .heuristic import exit_code, format_finding, run_heuristics
+    from .pack import PackError
+
+    try:
+        report = run_heuristics(args.pack_dir)
+    except PackError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
+    print("heuristic-baseline (rule program, not an AI)")
+    for item in report["findings"]:
+        print(format_finding(item))
+    print(f"{len(report['findings'])} finding(s)")
+    if args.out:
+        write_report(args.out, report)
+    return exit_code(report["findings"])
+
+
+HANDLERS = {"verify": run_verify, "heuristic-baseline": run_heuristic_baseline}
 
 
 def main(argv=None):
